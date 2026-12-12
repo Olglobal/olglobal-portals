@@ -82,8 +82,8 @@
   .hidden{display:none!important}
   .ok-note{border:1px solid var(--green);background:var(--green-bg);border-radius:var(--radius-sm);padding:.9rem;font-size:.94rem;margin-top:1rem;color:var(--ink)}
   /* Stock sections */
-  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
-  .sec-count{color:var(--muted);font-size:.9rem;font-weight:600}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#ffffff;border-radius:var(--radius);padding:1.05rem 1.25rem;margin-top:1.8rem;position:sticky;top:60px;z-index:20;box-shadow:0 6px 18px rgba(15,32,64,.25);border-bottom:4px solid var(--green)} .sec-head h2.sec{color:#ffffff;font-size:clamp(1.45rem,4.5vw,1.95rem);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:0}
+  .sec-count{color:#dbe7ff;font-size:.92rem;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:.35rem .8rem;white-space:nowrap}
   .items{display:grid;gap:.8rem;margin-top:1rem}
   @media(min-width:700px){.items{grid-template-columns:1fr 1fr}}
   .item{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem}
@@ -314,7 +314,7 @@ SECTIONS.forEach(function(sec){
   var units = sec.items.reduce(function(a, it){ return a + it.qty; }, 0);
   var head = document.createElement("div");
   head.className = "sec-head";
-  head.innerHTML = '<h2 class="sec" style="font-size:1.25rem;margin-top:1.6rem">' + esc(sec.title) + '</h2>' +
+  head.innerHTML = '<h2 class="sec">' + esc(sec.title) + '</h2>' +
     '<span class="sec-count">' + sec.items.length + ' modele · ' + units + ' copë në stok</span>';
   wrap.appendChild(head);
   var grid = document.createElement("div");
