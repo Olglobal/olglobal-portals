@@ -221,8 +221,7 @@
         <p style="margin:.25rem 0">1️⃣ Ekipi ynë e përgatit porosinë tuaj.</p>
         <p style="margin:.25rem 0">2️⃣ <b>Fatura me shumën për pagesë</b> dërgohet në grupin tuaj.</p>
         <p style="margin:.25rem 0">3️⃣ Kur porosia niset, ju dërgojmë <b>numrin e ndjekjes (tracking)</b>.</p>
-        <p style="margin:.35rem 0 0">🚚 Dorëzimi: brenda 1–3 ditësh.</p>
-      </div>
+        <p style="margin:.35rem 0 0">🚚 Dorëzimi: brenda 1–3 ditësh.</p> </div> <div id="order-fallback" class="hidden" style="margin-top:1.1rem"> <p style="margin:.1rem 0 .5rem"><b>Dërgimi automatik dështoi.</b></p> <p class="hint">Nuk u dërgua dot. Kopjoni tekstin e porosisë më poshtë dhe na e dërgoni në WhatsApp.</p> <textarea id="order-fallback-text" readonly rows="8" style="width:100%"></textarea> <button type="button" class="send-btn" id="copy-order-text" style="margin-top:.6rem">Kopjo tekstin e porosisë</button> <p class="hint" id="copy-order-done" style="margin-top:.4rem"></p> </div>
     </section>
   </div>
 </main>
@@ -445,17 +444,9 @@ $("confirm-send").addEventListener("click", function(){
   lines.push("");
   lines.push("Gjithsej: " + cartCount() + " copë");
   var subject = (test ? "PROVË (TEST) — " : "") + "Porosi " + pendingRef + " — " + name + (code ? " (" + code + ")" : "");
-  $("review-panel").classList.add("hidden");
-  $("success-ref").textContent = "Nr. i porosisë: " + pendingRef + ".";
-  $("success-panel").classList.remove("hidden");
-  $("success-panel").scrollIntoView({ behavior: "smooth", block: "center" });
-  cart = {};
-  pendingRef = null;
-  renderCart();
-  document.querySelectorAll(".in-cart").forEach(function(n){ n.classList.add("hidden"); });
-  window.location.href = "mailto:astro-olglobal@muse.ai?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  var orderText = lines.join(String.fromCharCode(10)); var btn = $("confirm-send"); btn.disabled = true; btn.textContent = "Duke dërguar…"; fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ message: orderText, _subject: subject }) }).then(function(res){ return res.json(); }).then(function(data){ if (!data || (data.success !== "true" && data.success !== true)) { throw new Error("send failed"); } $("review-panel").classList.add("hidden"); $("success-ref").textContent = "Nr. i porosisë: " + pendingRef + "."; $("success-panel").classList.remove("hidden"); $("success-panel").scrollIntoView({ behavior: "smooth", block: "center" }); cart = {}; pendingRef = null; renderCart(); document.querySelectorAll(".in-cart").forEach(function(n){ n.classList.add("hidden"); }); }).catch(function(){ $("order-fallback").classList.remove("hidden"); $("order-fallback-text").value = orderText; $("order-fallback").scrollIntoView({ behavior: "smooth", block: "center" }); }).finally(function(){ btn.disabled = false; btn.textContent = "Po, konfirmoj — dërgo porosinë"; });
 });
 renderCart();
-</script>
+$("copy-order-text").addEventListener("click", function(){ var t = $("order-fallback-text"); var done = function(){ $("copy-order-done").textContent = "Teksti u kopjua — dërgojeni në WhatsApp."; }; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t.value).then(done, function(){ t.select(); document.execCommand("copy"); done(); }); } else { t.select(); document.execCommand("copy"); done(); } }); </script>
 </body>
 </html>
