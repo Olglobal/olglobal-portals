@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="OL Global — Customer Portal for Dubai. See the stock on its way to Dubai, reserve the devices you want — they are held for you." />
+<link rel="icon" href="data:," />
+<title>OL Global — Dubai | Reserve Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#ffffff; --surface:#f5f7fa; --surface2:#eef2f7; --card:#ffffff;
+    --ink:#0b1526; --muted:#5b6b82; --line:#dde4ee;
+    --navy:#0f2040; --navy2:#132a52;
+    --accent:#0a5cff; --accent-ink:#ffffff;
+    --green:#0e7a4a; --green-bg:#e6f4ec;
+    --amber:#8a5a00; --amber-bg:#fff4d6;
+    --err-bg:#fdecec; --err:#7a1414;
+    --radius:18px; --radius-sm:12px;
+    --font-head:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+    --font-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a111e; --surface:#111c2f; --surface2:#16233a; --card:#101a2c;
+      --ink:#eef2f8; --muted:#9aabc2; --line:#23344f;
+      --navy:#0f2040; --navy2:#132a52;
+      --accent:#4d8dff; --accent-ink:#081226;
+      --green:#4ade9e; --green-bg:#0f2e21;
+      --amber:#f5c86b; --amber-bg:#2e2408;
+      --err-bg:#3d0d0d; --err:#fca5a5;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+  h1,h2,h3{font-family:var(--font-head)}
+  button{font:inherit;cursor:pointer}
+  a{color:var(--accent)}
+  .wrap{max-width:980px;margin:0 auto;padding-left:18px;padding-right:18px}
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-top:.6rem;padding-bottom:.6rem}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+  .brand .mark{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#e8eef7;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:.95rem;letter-spacing:.02em;flex:none}
+  @media (prefers-color-scheme: dark){ .brand .mark{background:#e8eef7;color:#0f2040} }
+  .brand .bt{line-height:1.1}
+  .brand .bt b{display:block;font-family:var(--font-head);font-weight:800;letter-spacing:.04em}
+  .brand .bt span{display:block;font-size:.72rem;color:var(--muted);font-weight:600}
+  .call-pill{border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:.5rem .9rem;font-weight:700;text-decoration:none;white-space:nowrap;font-size:.92rem}
+  /* Hero */
+  .hero{padding:2.2rem 0 1.2rem}
+  .hero h1{font-size:clamp(30px,6vw,48px);line-height:.98;letter-spacing:-.03em;font-weight:800;margin:0}
+  .hero h1 .blue{color:var(--accent)}
+  .hero p.intro{margin:1rem 0 0;max-width:38rem;font-size:1.05rem;color:var(--muted)}
+  .pills{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0;padding:0}
+  .pills li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.5rem .85rem;font-size:.9rem;font-weight:600}
+  /* How it works */
+  .steps{display:grid;gap:1rem;margin-top:1.2rem}
+  @media(min-width:700px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .card{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:1.15rem}
+  .step-card .n{font-family:var(--font-head);font-weight:800;color:var(--accent);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+  .step-card h3{margin:.35rem 0 .3rem;font-size:1.05rem}
+  .step-card p{margin:0;color:var(--muted);font-size:.94rem}
+  /* Form */
+  section.block{padding:1.8rem 0 0}
+  h2.sec{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:.6rem}
+  .step-dot{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:800;flex:none}
+  .sec-sub{color:var(--muted);margin:.4rem 0 0;max-width:42rem}
+  .form-grid{display:grid;gap:.9rem;margin-top:1.1rem}
+  @media(min-width:640px){.form-grid.two{grid-template-columns:1fr 1fr}}
+  label.mini{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+  input.inp{width:100%;margin-top:.35rem;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--radius-sm);padding:.65rem .8rem;font-size:16px;font-family:inherit;min-height:44px}
+  input.inp:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .hint{font-size:.85rem;color:var(--muted);line-height:1.45}
+  .alert{border:1px solid var(--err);background:var(--err-bg);color:var(--err);border-radius:var(--radius-sm);padding:.85rem;font-size:.94rem;font-weight:600;margin-top:1rem}
+  .hidden{display:none!important}
+  .ok-note{border:1px solid var(--green);background:var(--green-bg);border-radius:var(--radius-sm);padding:.9rem;font-size:.94rem;margin-top:1rem;color:var(--ink)}
+  /* Stock sections */
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#ffffff;border-radius:var(--radius);padding:1.05rem 1.25rem;margin-top:1.8rem;position:sticky;top:60px;z-index:20;box-shadow:0 6px 18px rgba(15,32,64,.25);border-bottom:4px solid var(--green)} .sec-head h2.sec{color:#ffffff;font-size:clamp(1.45rem,4.5vw,1.95rem);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:0}
+  .sec-count{color:#dbe7ff;font-size:.92rem;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:.35rem .8rem;white-space:nowrap}
+  .items{display:grid;gap:.8rem;margin-top:1rem}
+  @media(min-width:700px){.items{grid-template-columns:1fr 1fr}}
+  .item{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem}
+  .item h3{margin:0;font-size:1.08rem}
+  .item .specs{color:var(--muted);font-size:.92rem;margin:0}
+  .item .row2{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-top:auto;padding-top:.35rem}
+  .stock-pill{display:inline-block;border-radius:999px;padding:.3rem .7rem;font-size:.82rem;font-weight:700;background:var(--surface2);color:var(--ink)}
+  .stock-pill.low{background:var(--amber-bg);color:var(--amber)}
+  .grade-pill{display:inline-block;border-radius:999px;padding:.3rem .7rem;font-size:.82rem;font-weight:700;border:1px solid var(--line);color:var(--muted)}
+  .reserve-btn{border:0;border-radius:999px;padding:.7rem 1.25rem;font-weight:800;background:var(--green);color:#fff;font-size:.98rem;min-height:48px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .reserve-btn{color:#08130c} }
+  .qty-ctl{display:inline-flex;align-items:center;gap:.15rem;border:1.5px solid var(--line);border-radius:999px;padding:.15rem}
+  .step-btn{border:0;background:var(--surface2);color:var(--ink);width:40px;height:40px;border-radius:999px;font-size:1.25rem;font-weight:800;line-height:1}
+  .qty-num{min-width:2.2rem;text-align:center;font-weight:800;font-size:1.02rem}
+  .add-btn{border:0;border-radius:999px;padding:.7rem 1.15rem;font-weight:800;background:var(--green);color:#fff;font-size:.95rem;min-height:48px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .add-btn{color:#08130c} }
+  .in-cart{font-size:.85rem;font-weight:700;color:var(--green)}
+  .cart-line{display:flex;align-items:center;justify-content:space-between;gap:.7rem;border:1px solid var(--line);background:var(--card);border-radius:var(--radius-sm);padding:.7rem .85rem;margin-top:.6rem}
+  .cart-line .cl-name{font-weight:700;font-size:.95rem;line-height:1.35}
+  .cart-line .cl-sub{color:var(--muted);font-size:.85rem}
+  .rm-btn{border:0;background:transparent;color:var(--err);font-size:1.15rem;font-weight:800;padding:.4rem .55rem}
+  .cart-total{display:flex;justify-content:space-between;font-weight:800;font-size:1.05rem;margin-top:1rem}
+  .send-btn{border:0;border-radius:999px;padding:.85rem 1.4rem;font-weight:800;background:var(--green);color:#fff;font-size:1.05rem;min-height:54px;width:100%;margin-top:.9rem}
+  .ghost-btn{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.7rem 1.2rem;font-weight:700;font-size:.98rem;min-height:48px;width:100%;margin-top:.6rem}
+  @media (prefers-color-scheme: dark){ .send-btn{color:#08130c} }
+  .cart-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1.5px solid var(--line);padding:.7rem 0;box-shadow:0 -4px 18px rgba(0,0,0,.08)}
+  body{padding-bottom:86px}
+  .cart-bar-in{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+  .cart-bar .cb-txt{font-weight:800}
+  .cart-bar .cb-btn{border:0;border-radius:999px;padding:.7rem 1.3rem;font-weight:800;background:var(--green);color:#fff;min-height:48px;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .cart-bar .cb-btn{color:#08130c} }
+  .price-note{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-sm);padding:.85rem 1rem;font-size:.93rem;color:var(--muted);margin-top:1rem}
+  .price-note b{color:var(--ink)}
+  footer.site{border-top:1px solid var(--line);margin-top:2.4rem;padding:1.4rem 0 2rem;color:var(--muted);font-size:.92rem}
+  footer.site b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="OL Global">
+      <span class="mark">OL</span>
+      <span class="bt"><b>OL GLOBAL</b><span>Dubai — In-Transit Stock</span></span>
+    </a>
+    <a class="call-pill" href="tel:+17026139655">☎ 702-613-9655</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <h1>Reserve your devices. <span class="blue">We hold them for you.</span></h1>
+      <p class="intro">This is the OL Global stock on its way to Dubai (AZ Log Services) — first come, first served. Enter your details once, add as many devices as you want to your reservation — 10, 20, 50 pieces — review your reservation and send it. The devices are held for you; at this step nothing is sold and nothing is charged. The rest is on us.</p>
+      <ul class="pills">
+        <li>📱 In-transit stock, updated</li>
+        <li>🟢 One-tap reservation</li>
+        <li>🚚 We notify you when your order has been shipped</li>
+        <li>🧾 The invoice comes to your group</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-label="How it works">
+      <h2 class="sec">How it works</h2>
+      <div class="steps">
+        <div class="card step-card">
+          <span class="n">Step 1</span>
+          <h3>Create your reservation</h3>
+          <p>Enter your name, number and code, then add as many devices as you want to your reservation and send it.</p>
+        </div>
+        <div class="card step-card">
+          <span class="n">Step 2</span>
+          <h3>We prepare it</h3>
+          <p>Our team prepares your devices as soon as we receive your reservation.</p>
+        </div>
+        <div class="card step-card">
+          <span class="n">Step 3</span>
+          <h3>Invoice</h3>
+          <p>The invoice for your reservation is sent to your group.</p>
+        </div>
+        <div class="card step-card">
+          <span class="n">Step 4</span>
+          <h3>Shipped</h3>
+          <p>We will notify you when your order has been shipped.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-label="Your details">
+      <h2 class="sec"><span class="step-dot">1</span> Your details</h2>
+      <p class="sec-sub">We only need your name and phone number — your reservation is sent with them.</p>
+      <div class="form-grid two">
+        <label class="mini" for="cust-name">Your name *
+          <input class="inp" id="cust-name" autocomplete="name" placeholder="First and last name" />
+        </label>
+        <label class="mini" for="cust-phone">Phone number *
+          <input class="inp" id="cust-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 050 000 0000" />
+        </label>
+        <label class="mini" for="cust-code">Your OL Global customer code — if you have one
+          <input class="inp" id="cust-code" autocomplete="off" placeholder="e.g. DU-1001" />
+        </label>
+      </div>
+      <p class="hint" style="margin-top:.7rem">New customer? Leave the code blank — your code comes with the confirmation of your first reservation. After that, enter it on every reservation so your reservation is always linked to you.</p>
+      <label class="mini" style="display:flex;align-items:center;gap:.5rem;margin-top:.6rem;font-weight:600;text-transform:none;letter-spacing:0">
+        <input type="checkbox" id="test-mode" style="width:20px;height:20px" /> Just testing? Tick here — we will treat it as a test, not a real reservation.
+      </label>
+      <p class="hint" style="margin-top:.7rem">By providing your phone number, you agree to receive text messages from OL Global about order and shipping updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy-policy/">Privacy Policy</a> dhe <a href="/terms/">Terms &amp; Conditions</a> tonë.</p>
+      <div class="alert hidden" id="form-error" role="alert"></div>
+      <div class="ok-note hidden" id="reserve-ok"></div>
+    </section>
+
+    <section class="block" aria-label="Stock">
+      <h2 class="sec"><span class="step-dot">2</span> Choose devices and add them to your reservation</h2>
+      <div class="price-note">💵 <b>Prices are confirmed by our team</b> when we prepare your reservation — the invoice with the final price is sent to your group.</div>
+      <div id="stock"></div>
+    </section>
+
+    <section class="block" aria-label="Your reservation" id="cart-section">
+      <h2 class="sec"><span class="step-dot">3</span> Your reservation</h2>
+      <p class="sec-sub">See what you picked — add, remove or change quantities, then send your reservation.</p>
+      <div id="cart-lines"></div>
+      <p class="hint" id="cart-empty" style="margin-top:.8rem">Your reservation is empty. Add devices from the list above.</p>
+      <div class="cart-total"><span>Total</span><span id="cart-total">0 pieces</span></div>
+      <button type="button" class="send-btn" id="send-order">✅ Reserve devices</button>
+      <div id="review-panel" class="hidden" style="margin-top:1.1rem">
+        <h3 style="margin:.2rem 0 .4rem">Review your reservation before sending</h3>
+        <p class="hint" id="review-ref" style="font-weight:700"></p>
+        <div id="review-lines"></div>
+        <div class="cart-total"><span>Total</span><span id="review-total"></span></div>
+        <button type="button" class="send-btn" id="confirm-send">Yes, reserve — send reservation</button>
+        <p class="hint" style="margin-top:.7rem;text-align:center"><a href="/privacy-policy/">Privacy Policy</a> &middot; <a href="/terms/">Terms &amp; Conditions</a></p>
+        <button type="button" class="ghost-btn" id="back-edit">← Edit reservation</button>
+      </div>
+      <div id="success-panel" class="ok-note hidden" style="margin-top:1.1rem">
+        <p style="margin:.1rem 0 .5rem">🎉 <b>Reservation sent!</b> <span id="success-ref"></span></p>
+        <p style="margin:.3rem 0"><b>What happens now?</b></p>
+        <p style="margin:.25rem 0">1️⃣ Our team prepares your devices — they are held for you.</p>
+        <p style="margin:.25rem 0">2️⃣ <b>The invoice with the amount to pay</b> is sent to your group.</p>
+        <p style="margin:.25rem 0">3️⃣ We will notify you when <b>your order has been shipped</b>.</p> </div> <div id="order-fallback" class="hidden" style="margin-top:1.1rem"> <p style="margin:.1rem 0 .5rem"><b>Automatic sending failed.</b></p> <p class="hint">It could not be sent. Copy the reservation text below and send it to us on WhatsApp.</p> <textarea id="order-fallback-text" readonly rows="8" style="width:100%"></textarea> <button type="button" class="send-btn" id="copy-order-text" style="margin-top:.6rem">Copy reservation text</button> <p class="hint" id="copy-order-done" style="margin-top:.4rem"></p> </div>
+    </section>
+  </div>
+</main>
+
+<div class="cart-bar hidden" id="cart-bar">
+  <div class="wrap cart-bar-in">
+    <span class="cb-txt" id="cart-bar-txt">Reservation: 0 pieces</span>
+    <button type="button" class="cb-btn" id="cart-bar-btn">View reservation ↓</button>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <p><b>OL Global, LLC</b><br />3301 Spring Mountain Rd, Suite 8, Las Vegas, NV 89102</p>
+    <p>Questions? Call us or message us on WhatsApp — <a href="tel:+17026139655">702-613-9655</a></p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+var WA_NUMBER = "17252986929";
+
+/* Stock shipped to Dubai and in transit to AZ Log Services — aggregated from the Dubai
+   shipments tracker orders #2949, #2950, #2957, #2966, #2967, #2969 (order CSVs on file,
+   read 11 December 2026). Carrier-locked units excluded (unlocked only). Order #2952
+   (repairs batch) excluded. Prices are confirmed by our team and come with the invoice,
+   so no prices are shown here. */
+var SECTIONS = [
+  {
+    "title": "iPhone — New",
+    "items": [
+      {
+        "model": "iPhone Duo",
+        "cap": "256GB",
+        "color": "Night Sky",
+        "carrier": "Unlocked",
+        "grade": "New (sealed)",
+        "qty": 30
+      },
+      {
+        "model": "iPhone Duo",
+        "cap": "256GB",
+        "color": "Star White",
+        "carrier": "Unlocked",
+        "grade": "New (sealed)",
+        "qty": 31
+      }
+    ]
+  },
+  {
+    "title": "iPad",
+    "items": [
+      {
+        "model": "iPad (A16) 11th Gen",
+        "cap": "128GB",
+        "color": "",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad (A16) 11th Gen",
+        "cap": "128GB",
+        "color": "Blue",
+        "carrier": "Cellular",
+        "grade": "Grade D",
+        "qty": 1
+      },
+      {
+        "model": "iPad (A16) 11th Gen",
+        "cap": "128GB",
+        "color": "Blue",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad (A16) 11th Gen",
+        "cap": "128GB",
+        "color": "Pink",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad (A16) 11th Gen",
+        "cap": "128GB",
+        "color": "Silver",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "iPad (A16) 11th Gen",
+        "cap": "128GB",
+        "color": "Silver",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 3
+      },
+      {
+        "model": "iPad (A16) Wi-Fi + Cellular",
+        "cap": "128GB",
+        "color": "Blue",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 10
+      },
+      {
+        "model": "iPad (A16) Wi-Fi + Cellular",
+        "cap": "128GB",
+        "color": "Silver",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad (A16) Wi-Fi + Cellular",
+        "cap": "256GB",
+        "color": "Blue",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad (A16) Wi-Fi + Cellular",
+        "cap": "256GB",
+        "color": "Silver",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Air 11-inch (M3)",
+        "cap": "128GB",
+        "color": "Purple",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Air 11-inch (M4)",
+        "cap": "128GB",
+        "color": "",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "iPad Air 11-inch (M4)",
+        "cap": "128GB",
+        "color": "Blue",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 3
+      },
+      {
+        "model": "iPad Air 11-inch (M4)",
+        "cap": "128GB",
+        "color": "Starlight",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Air 11-inch (M4)",
+        "cap": "256GB",
+        "color": "",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Air 11-inch (M4)",
+        "cap": "256GB",
+        "color": "Space Gray",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Air 13-inch (M4)",
+        "cap": "128GB",
+        "color": "",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Air 13-inch (M4)",
+        "cap": "128GB",
+        "color": "",
+        "carrier": "Wi-Fi",
+        "grade": "Open box",
+        "qty": 1
+      },
+      {
+        "model": "iPad Air 13-inch (M4)",
+        "cap": "128GB",
+        "color": "Space Gray",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 3
+      },
+      {
+        "model": "iPad Air 13-inch (M4)",
+        "cap": "128GB",
+        "color": "Space Gray",
+        "carrier": "Cellular",
+        "grade": "Open box",
+        "qty": 2
+      },
+      {
+        "model": "iPad Air 13-inch (M4)",
+        "cap": "128GB",
+        "color": "Space Gray",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "iPad Air 13-inch (M4)",
+        "cap": "256GB",
+        "color": "Space Gray",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "iPad Air 13-inch (M4)",
+        "cap": "512GB",
+        "color": "Space Gray",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 3
+      },
+      {
+        "model": "iPad Pro 11-inch (M5)",
+        "cap": "1TB",
+        "color": "Space Black",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Pro 11-inch (M5)",
+        "cap": "1TB",
+        "color": "Space Black",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Pro 11-inch (M5)",
+        "cap": "256GB",
+        "color": "Space Black",
+        "carrier": "Cellular",
+        "grade": "Grade C",
+        "qty": 1
+      },
+      {
+        "model": "iPad Pro 11-inch (M5)",
+        "cap": "256GB",
+        "color": "Space Black",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Pro 11-inch (M5)",
+        "cap": "256GB",
+        "color": "Space Black",
+        "carrier": "Wi-Fi",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Pro 11-inch (M5)",
+        "cap": "512GB",
+        "color": "Space Black",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Pro 13-inch (M5)",
+        "cap": "1TB",
+        "color": "Space Black",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "iPad Pro 13-inch (M5)",
+        "cap": "256GB",
+        "color": "Space Black",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 4
+      },
+      {
+        "model": "iPad Pro 13-inch (M5)",
+        "cap": "256GB",
+        "color": "Space Black",
+        "carrier": "Wi-Fi",
+        "grade": "Open box",
+        "qty": 1
+      },
+      {
+        "model": "iPad Pro 13-inch (M5)",
+        "cap": "512GB",
+        "color": "Space Black",
+        "carrier": "Cellular",
+        "grade": "New (sealed)",
+        "qty": 8
+      }
+    ]
+  },
+  {
+    "title": "MacBooks",
+    "items": [
+      {
+        "model": "Mac Mini M4",
+        "cap": "256GB",
+        "color": "Silver",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "MacBook Air (15-inch) M5 Chip",
+        "cap": "512GB",
+        "color": "Silver",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "MacBook Air (15-inch) M5 Chip",
+        "cap": "512GB",
+        "color": "Skyblue",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "MacBook Air 13-inch M5",
+        "cap": "512GB",
+        "color": "Midnight",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "MacBook Air 13-inch M5",
+        "cap": "512GB",
+        "color": "Sky Blue",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "MacBook Pro 14-inch M5",
+        "cap": "1TB",
+        "color": "Space Black",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "MacBook Pro 14-inch M5",
+        "cap": "512GB",
+        "color": "Space Black",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "MacBook Pro 14-inch M5 Pro",
+        "cap": "1TB",
+        "color": "Space Black",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "MacBook Pro 14-inch M5 Pro",
+        "cap": "2TB",
+        "color": "Space Black",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "MacBook Pro 14-inch M6",
+        "cap": "1TB",
+        "color": "Silver",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 4
+      },
+      {
+        "model": "MacBook Pro 16-inch M5 Pro",
+        "cap": "1TB",
+        "color": "Silver",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "MacBook Pro 16-inch M5 Pro",
+        "cap": "1TB",
+        "color": "Space Black",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 3
+      },
+      {
+        "model": "Macbook Neo",
+        "cap": "256GB",
+        "color": "Blush",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "Macbook Neo",
+        "cap": "512GB",
+        "color": "Silver",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "title": "Accessories",
+    "items": [
+      {
+        "model": "AirPods Max 2",
+        "cap": "",
+        "color": "",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 5
+      },
+      {
+        "model": "AirPods Max 2",
+        "cap": "",
+        "color": "Midnight",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "Watch SE",
+        "cap": "",
+        "color": "Silver",
+        "carrier": "",
+        "grade": "Grade C",
+        "qty": 1
+      },
+      {
+        "model": "Watch SE (3rd Gen) 44mm",
+        "cap": "",
+        "color": "Midnight",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "Watch Series 11 42mm",
+        "cap": "",
+        "color": "Jet Black Al",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "Watch Series 11 42mm",
+        "cap": "",
+        "color": "Silver",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "Watch Series 12 46mm",
+        "cap": "",
+        "color": "Sp Gray",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "Watch Ultra 3 49mm",
+        "cap": "",
+        "color": "Black Ti",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "Watch Ultra 3 49mm",
+        "cap": "",
+        "color": "Black Ti Black Ocean",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "Watch Ultra 3 49mm",
+        "cap": "",
+        "color": "Black Titanium",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 31
+      },
+      {
+        "model": "Watch Ultra 3 49mm",
+        "cap": "",
+        "color": "Natural Ti",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 2
+      },
+      {
+        "model": "Watch Ultra 3 49mm",
+        "cap": "",
+        "color": "Natural Titanium",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      },
+      {
+        "model": "Watch Ultra 4 49mm",
+        "cap": "",
+        "color": "",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 31
+      },
+      {
+        "model": "Watch Ultra 4 49mm",
+        "cap": "",
+        "color": "",
+        "carrier": "",
+        "grade": "Open box",
+        "qty": 1
+      },
+      {
+        "model": "Watch Ultra 4 49mm",
+        "cap": "",
+        "color": "Black Ti",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 8
+      },
+      {
+        "model": "Watch Ultra 4 49mm",
+        "cap": "",
+        "color": "Black Ti Black",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 6
+      },
+      {
+        "model": "Watch Ultra 4 49mm",
+        "cap": "",
+        "color": "Black Titanium",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 6
+      },
+      {
+        "model": "Watch Ultra 4 49mm",
+        "cap": "",
+        "color": "Natural Ti",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 8
+      },
+      {
+        "model": "Watch Ultra 4 49mm",
+        "cap": "",
+        "color": "Natural Ti",
+        "carrier": "",
+        "grade": "Open box",
+        "qty": 1
+      },
+      {
+        "model": "Watch Ultra 4 49mm",
+        "cap": "",
+        "color": "Natural Titanium",
+        "carrier": "",
+        "grade": "New (sealed)",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "title": "Galaxy",
+    "items": [
+      {
+        "model": "Galaxy S25 Ultra",
+        "cap": "256GB",
+        "color": "Titanium Black",
+        "carrier": "",
+        "grade": "Grade B",
+        "qty": 1
+      }
+    ]
+  }
+];
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function describe(it){
+  var parts = [it.model];
+  if (it.cap) parts.push(it.cap);
+  if (it.color) parts.push(it.color);
+  if (it.carrier) parts.push(it.carrier);
+  parts.push(it.grade);
+  return parts.join(" · ");
+}
+
+/* Porosia (shporta): klienti shton sa pajisje të dojë, e kontrollon, pastaj e dërgon me një mesazh. */
+var ALL_ITEMS = [];
+SECTIONS.forEach(function(sec){ sec.items.forEach(function(it){ it._id = ALL_ITEMS.length; ALL_ITEMS.push(it); }); });
+var cart = {}; /* _id -> qty */
+
+var stockEl = $("stock");
+SECTIONS.forEach(function(sec){
+  if (!sec.items.length) return;
+  var wrap = document.createElement("div");
+  var units = sec.items.reduce(function(a, it){ return a + it.qty; }, 0);
+  var head = document.createElement("div");
+  head.className = "sec-head";
+  head.innerHTML = '<h2 class="sec">' + esc(sec.title) + '</h2>' +
+    '<span class="sec-count">' + sec.items.length + ' models · ' + units + ' pieces in stock</span>';
+  wrap.appendChild(head);
+  var grid = document.createElement("div");
+  grid.className = "items";
+  sec.items.forEach(function(it){
+    var card = document.createElement("div");
+    card.className = "item";
+    var specs = [];
+    if (it.cap) specs.push(it.cap);
+    if (it.color) specs.push(it.color);
+    if (it.carrier) specs.push(it.carrier);
+    card.innerHTML =
+      '<h3>' + esc(it.model) + '</h3>' +
+      (specs.length ? '<p class="specs">' + esc(specs.join(" · ")) + '</p>' : '') +
+      '<div class="row2">' +
+        '<span><span class="grade-pill">' + esc(it.grade) + '</span> ' +
+        '<span class="stock-pill' + (it.qty <= 1 ? ' low' : '') + '">' + (it.qty <= 1 ? 'Only ' + it.qty + ' piece' : it.qty + ' pieces in stock') + '</span></span>' +
+      '</div>' +
+      '<div class="row2">' +
+        '<span class="qty-ctl"><button type="button" class="step-btn q-minus" aria-label="Decrease quantity">−</button><span class="qty-num">1</span><button type="button" class="step-btn q-plus" aria-label="Increase quantity">+</button></span>' +
+        '<button type="button" class="add-btn">Add to reservation</button>' +
+      '</div>' +
+      '<p class="in-cart hidden"></p>';
+    var numEl = card.querySelector(".qty-num");
+    var pick = 1;
+    card.querySelector(".q-minus").addEventListener("click", function(){ pick = Math.max(1, pick - 1); numEl.textContent = pick; });
+    card.querySelector(".q-plus").addEventListener("click", function(){ pick = Math.min(it.qty, pick + 1); numEl.textContent = pick; });
+    card.querySelector(".add-btn").addEventListener("click", function(){
+      var cur = cart[it._id] || 0;
+      cart[it._id] = Math.min(it.qty, cur + pick);
+      renderCart();
+      var note = card.querySelector(".in-cart");
+      note.textContent = "✓ In reservation: " + cart[it._id] + " pieces";
+      note.classList.remove("hidden");
+    });
+    grid.appendChild(card);
+  });
+  wrap.appendChild(grid);
+  stockEl.appendChild(wrap);
+});
+
+function cartCount(){
+  return Object.keys(cart).reduce(function(a, k){ return a + cart[k]; }, 0);
+}
+function renderCart(){
+  var box = $("cart-lines");
+  box.innerHTML = "";
+  var ids = Object.keys(cart);
+  $("cart-empty").classList.toggle("hidden", ids.length > 0);
+  ids.forEach(function(k){
+    var it = ALL_ITEMS[Number(k)];
+    var line = document.createElement("div");
+    line.className = "cart-line";
+    line.innerHTML =
+      '<div><div class="cl-name">' + esc(describe(it)) + '</div><div class="cl-sub">in stock: ' + it.qty + ' pieces</div></div>' +
+      '<span style="display:flex;align-items:center;gap:.3rem">' +
+        '<span class="qty-ctl"><button type="button" class="step-btn c-minus" aria-label="Decrease quantity">−</button><span class="qty-num">' + cart[k] + '</span><button type="button" class="step-btn c-plus" aria-label="Increase quantity">+</button></span>' +
+        '<button type="button" class="rm-btn" aria-label="Remove from reservation">✕</button>' +
+      '</span>';
+    line.querySelector(".c-minus").addEventListener("click", function(){ cart[k] = Math.max(1, cart[k] - 1); renderCart(); });
+    line.querySelector(".c-plus").addEventListener("click", function(){ cart[k] = Math.min(it.qty, cart[k] + 1); renderCart(); });
+    line.querySelector(".rm-btn").addEventListener("click", function(){ delete cart[k]; renderCart(); });
+    box.appendChild(line);
+  });
+  var n = cartCount();
+  $("cart-total").textContent = n + " pieces";
+  $("cart-bar-txt").textContent = "Reservation: " + n + " pieces";
+  $("cart-bar").classList.toggle("hidden", n === 0);
+}
+$("cart-bar-btn").addEventListener("click", function(){
+  $("cart-section").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+var pendingRef = null;
+$("send-order").addEventListener("click", function(){
+  var name = $("cust-name").value.trim();
+  var phone = $("cust-phone").value.trim();
+  var err = $("form-error");
+  if (!name || !phone){
+    err.textContent = "Please enter your name and phone number in Step 1 first — then send your reservation.";
+    err.classList.remove("hidden");
+    err.scrollIntoView({ behavior: "smooth", block: "center" });
+    (!name ? $("cust-name") : $("cust-phone")).focus();
+    return;
+  }
+  if (cartCount() === 0){
+    err.textContent = "Your reservation is empty — add at least one device from the list.";
+    err.classList.remove("hidden");
+    $("cart-section").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  err.classList.add("hidden");
+  if (!pendingRef) pendingRef = "DU-2026-" + (1000 + Math.floor(Math.random() * 9000));
+  $("review-ref").textContent = "Reservation no.: " + pendingRef + " · " + name + " · " + phone;
+  var box = $("review-lines");
+  box.innerHTML = "";
+  Object.keys(cart).forEach(function(k){
+    var it = ALL_ITEMS[Number(k)];
+    var line = document.createElement("div");
+    line.className = "cart-line";
+    line.innerHTML = '<div><div class="cl-name">' + esc(describe(it)) + '</div></div><b>× ' + cart[k] + '</b>';
+    box.appendChild(line);
+  });
+  $("review-total").textContent = cartCount() + " pieces";
+  $("success-panel").classList.add("hidden");
+  $("review-panel").classList.remove("hidden");
+  $("review-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+$("back-edit").addEventListener("click", function(){
+  $("review-panel").classList.add("hidden");
+  $("cart-section").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("confirm-send").addEventListener("click", function(){
+  var name = $("cust-name").value.trim();
+  var phone = $("cust-phone").value.trim();
+  var code = $("cust-code").value.trim().toUpperCase();
+  var test = $("test-mode").checked;
+  var lines = [ (test ? "TEST — " : "") + "NEW RESERVATION — OL Global Dubai",
+    "Reservation no.: " + pendingRef,
+    "Customer: " + name,
+    "Tel: " + phone,
+    "Code: " + (code || "new customer — no code"),
+    "" ];
+  Object.keys(cart).forEach(function(k){
+    lines.push("- " + describe(ALL_ITEMS[Number(k)]) + " × " + cart[k]);
+  });
+  lines.push("");
+  lines.push("Total: " + cartCount() + " pieces");
+  var subject = (test ? "TEST — " : "") + "Reservation " + pendingRef + " — " + name + (code ? " (" + code + ")" : "");
+  var orderText = lines.join(String.fromCharCode(10)); var btn = $("confirm-send"); btn.disabled = true; btn.textContent = "Sending…"; fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ message: orderText, _subject: subject }) }).then(function(res){ return res.json(); }).then(function(data){ if (!data || (data.success !== "true" && data.success !== true)) { throw new Error("send failed"); } $("review-panel").classList.add("hidden"); $("success-ref").textContent = "Reservation no.: " + pendingRef + "."; $("success-panel").classList.remove("hidden"); $("success-panel").scrollIntoView({ behavior: "smooth", block: "center" }); cart = {}; pendingRef = null; renderCart(); document.querySelectorAll(".in-cart").forEach(function(n){ n.classList.add("hidden"); }); }).catch(function(){ $("order-fallback").classList.remove("hidden"); $("order-fallback-text").value = orderText; $("order-fallback").scrollIntoView({ behavior: "smooth", block: "center" }); }).finally(function(){ btn.disabled = false; btn.textContent = "Yes, reserve — send reservation"; });
+});
+renderCart();
+$("copy-order-text").addEventListener("click", function(){ var t = $("order-fallback-text"); var done = function(){ $("copy-order-done").textContent = "Text copied — send it on WhatsApp."; }; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t.value).then(done, function(){ t.select(); document.execCommand("copy"); done(); }); } else { t.select(); document.execCommand("copy"); done(); } }); </script>
+</body>
+</html>
