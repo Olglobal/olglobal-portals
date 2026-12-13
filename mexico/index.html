@@ -215,6 +215,7 @@
         </label>
         <label class="mini" for="cust-phone">Número de teléfono *
           <input class="inp" id="cust-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="ej. 55 0000 0000" />
+          <span class="hint hidden" id="phone-flag-note" style="display:block;margin-top:.35rem;text-transform:none;letter-spacing:0;font-weight:600">Por favor, revise su número de teléfono — debe comenzar con +52.</span>
         </label>
         <label class="mini" for="cust-code">Su código de cliente OL Global — si lo tiene
           <input class="inp" id="cust-code" autocomplete="off" placeholder="ej. MX-1001" />
@@ -724,7 +725,9 @@ $("confirm-send").addEventListener("click", function(){
   lines.push("");
   lines.push("Total: " + cartCount() + " piezas");
   var subject = (test ? "PRUEBA (TEST) — " : "") + "Reserva " + pendingRef + " — " + name + (code ? " (" + code + ")" : "");
-  var orderText = lines.join(String.fromCharCode(10)); var btn = $("confirm-send"); btn.disabled = true; btn.textContent = "Enviando…"; (function(){ var opts = { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ message: orderText, _subject: subject }) }; function attempt(n){ return fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", opts).then(function(res){ if(!res.ok && n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } return res; }).catch(function(err){ if(n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } throw err; }); } return attempt(1); })().then(function(res){ return res.json(); }).then(function(data){ if (!data || (data.success !== "true" && data.success !== true)) { throw new Error("send failed"); } $("review-panel").classList.add("hidden"); $("success-ref").textContent = "N.º de reserva: " + pendingRef + "."; $("success-panel").classList.remove("hidden"); $("success-panel").scrollIntoView({ behavior: "smooth", block: "center" }); cart = {}; pendingRef = null; renderCart(); document.querySelectorAll(".in-cart").forEach(function(n){ n.classList.add("hidden"); }); }).catch(function(){ $("order-fallback").classList.remove("hidden"); $("order-fallback-text").value = orderText; $("order-fallback").scrollIntoView({ behavior: "smooth", block: "center" }); }).finally(function(){ btn.disabled = false; btn.textContent = "Sí, reservar — enviar reserva"; });
+  var phoneFlag = window.__olPhoneFlag ? window.__olPhoneFlag(phone) : null;
+  if (phoneFlag) { subject = "⚠️ PHONE-FLAG " + subject; }
+  var orderText = lines.join(String.fromCharCode(10)); var btn = $("confirm-send"); btn.disabled = true; btn.textContent = "Enviando…"; (function(){ var opts = { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.assign({ message: orderText, _subject: subject }, phoneFlag ? { phone_flag: phoneFlag } : {})) }; function attempt(n){ return fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", opts).then(function(res){ if(!res.ok && n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } return res; }).catch(function(err){ if(n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } throw err; }); } return attempt(1); })().then(function(res){ return res.json(); }).then(function(data){ if (!data || (data.success !== "true" && data.success !== true)) { throw new Error("send failed"); } $("review-panel").classList.add("hidden"); $("success-ref").textContent = "N.º de reserva: " + pendingRef + "."; $("success-panel").classList.remove("hidden"); $("success-panel").scrollIntoView({ behavior: "smooth", block: "center" }); cart = {}; pendingRef = null; renderCart(); document.querySelectorAll(".in-cart").forEach(function(n){ n.classList.add("hidden"); }); }).catch(function(){ $("order-fallback").classList.remove("hidden"); $("order-fallback-text").value = orderText; $("order-fallback").scrollIntoView({ behavior: "smooth", block: "center" }); }).finally(function(){ btn.disabled = false; btn.textContent = "Sí, reservar — enviar reserva"; });
 });
 renderCart();
 $("copy-order-text").addEventListener("click", function(){ var t = $("order-fallback-text"); var done = function(){ $("copy-order-done").textContent = "Texto copiado — envíelo por WhatsApp."; }; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t.value).then(done, function(){ t.select(); document.execCommand("copy"); done(); }); } else { t.select(); document.execCommand("copy"); done(); } }); </script>
@@ -826,6 +829,25 @@ $("copy-order-text").addEventListener("click", function(){ var t = $("order-fall
     }).catch(fail);
   });
 })();
+</script>
+
+<script>
+/* OL Global phone country check: if the order phone's country calling code does not match this portal's market, the order email is flagged (phone_flag field + PHONE-FLAG subject prefix) so it can be raised with the owner before invoicing. FLAG ONLY — it never blocks or changes an order; a number without a leading "+" is treated as a local number for this market and is never flagged. */
+window.__olPhoneFlag = function(phone){
+  try {
+    var MARKET_CC = "52";
+    var clean = String(phone || "").replace(/[\s\-()]/g, "");
+    if (clean.charAt(0) !== "+") { return null; }
+    var codes = ["355", "971", "52", "30", "1"];
+    var detected = null;
+    for (var i = 0; i < codes.length; i++) { if (clean.indexOf("+" + codes[i]) === 0) { detected = codes[i]; break; } }
+    if (detected === MARKET_CC) { return null; }
+    var got = detected ? ("+" + detected) : ("other " + (clean.match(/^\+[0-9]{1,3}/) || ["+"])[0]);
+    var note = document.getElementById("phone-flag-note");
+    if (note) { note.classList.remove("hidden"); }
+    return "PHONE COUNTRY MISMATCH — portal expects +" + MARKET_CC + ", got " + got;
+  } catch (e) { return null; }
+};
 </script>
 </body>
 </html>
