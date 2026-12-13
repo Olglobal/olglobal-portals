@@ -119,9 +119,43 @@
   .price-note b{color:var(--ink)}
   footer.site{border-top:1px solid var(--line);margin-top:2.4rem;padding:1.4rem 0 2rem;color:var(--muted);font-size:.92rem}
   footer.site b{color:var(--ink)}
+  /* Customer-code gate: catalog stays hidden until an issued code for this market is entered */
+  #portal-wrap{display:none}
+  html.unlocked #portal-wrap{display:block}
+  html.unlocked #code-gate{display:none}
+  #code-gate{padding:3rem 0 2rem}
+  .gate-card{max-width:26rem;margin:0 auto;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:1.6rem 1.4rem;text-align:center}
+  .gate-card .mark{width:52px;height:52px;border-radius:12px;background:var(--navy);color:#e8eef7;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:1.2rem;margin:0 auto .8rem}
+  @media (prefers-color-scheme: dark){ .gate-card .mark{background:#e8eef7;color:#0f2040} }
+  .gate-card h1{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin:0 0 .4rem}
+  .gate-card p{color:var(--muted);margin:0 0 1.1rem;font-size:.98rem}
+  .gate-card label.mini{text-align:left}
+  .gate-btn{border:0;border-radius:999px;padding:.85rem 1.4rem;font-weight:800;background:var(--accent);color:var(--accent-ink);font-size:1.05rem;min-height:54px;width:100%;margin-top:.9rem}
+  .gate-contact{margin-top:1rem;font-size:.9rem;color:var(--muted)}
 </style>
 </head>
 <body>
+<script>try{if(sessionStorage.getItem("ol-portal-unlock-albania")){document.documentElement.classList.add("unlocked");}}catch(e){}</script>
+
+<div id="code-gate">
+  <div class="wrap">
+    <div class="gate-card">
+      <span class="mark">OL</span>
+      <h1>Portali i Klientit — Shqipëri</h1>
+      <p>Shkruani kodin tuaj të klientit OL Global për të parë katalogun dhe për të rezervuar.</p>
+      <form id="gate-form" novalidate>
+        <label class="mini" for="gate-code">Kodi juaj i klientit
+          <input class="inp" id="gate-code" autocomplete="off" autocapitalize="characters" placeholder="p.sh. AL-1001" />
+        </label>
+        <div class="alert hidden" id="gate-error" role="alert">Ky kod nuk përputhet me këtë treg — kontrolloni kodin tuaj ose na kontaktoni.</div>
+        <button type="submit" class="gate-btn" id="gate-btn">Hyr →</button>
+      </form>
+      <p class="gate-contact">Nuk keni kod? Na telefononi: 702-613-9655</p>
+    </div>
+  </div>
+</div>
+
+<div id="portal-wrap">
 
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -240,6 +274,8 @@
     <p>Pyetje? Na telefononi ose na shkruani në WhatsApp — <a href="tel:+17026139655">702-613-9655</a></p>
   </div>
 </footer>
+
+</div>
 
 <script>
 "use strict";
@@ -478,6 +514,83 @@ $("copy-order-text").addEventListener("click", function(){ var t = $("order-fall
   }
   field.addEventListener("blur", check);
   field.addEventListener("change", check);
+})();
+</script>
+
+<script>
+/* OL Global customer-code gate: the catalog stays hidden until the visitor enters an ISSUED customer code for this market. Validation compares the SHA-256 hash of the entered code against the hashes of issued codes embedded below — plaintext codes are never embedded. On unlock, the silent code check-in fires once per session (same sessionStorage guard as the order-form code logger). */
+(function(){
+  var PORTAL = "albania";
+  var PREFIX = "AL";
+  var ISSUED = [
+    "3929a765e3a84202fadb9599b4f9ee538f8f3ea80d275d813f0fbc320d16daad",
+    "9036c5bb76c2c7a11ebe3aadfd5435f4034a032aab78334321d9fe0e73f5016d",
+    "719bee4e09840fd98380405495c5c385af09775325b3fe755b15f3b44ca5cd61",
+    "fb10b4d561faef59419fbff1f144abf7661070ec8dca820ed3836b036212ea59",
+    "4e7af8719da1de8a4a408ab3f6f278a6367f0042a9fa218f4d9bbc90760d97a1",
+    "89ac4f8de18d9bbd37c3e189f7c45c3032187903b49bfde0ff0eb6f66bf96d7a",
+    "977e7781acd9f7a6753dea0ea3ef5dc5956cbf8da2277d0ac2ddbc2c7098b3a7",
+    "cab05d11bdbba5d7be57c5352af3f9720a5138fc77d4b85a6987b3de65944601",
+    "24b84325ec6960f16dcce7d153d9282330637c32963ef78ecfae6396534cb757",
+    "d1ae0c17572c67efb826391da746fb622101c794bf3a5c92dee3aea2094df109",
+    "abbd4b538514b94611d842c8b08923761da1d2e43fcd27d53c0c2fbf81723a8d"
+  ];
+  var UNLOCK_KEY = "ol-portal-unlock-" + PORTAL;
+  var CHECKIN_KEY = "ol-code-checkin-" + PORTAL;
+  function sha256hex(text){
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+      var bytes = new Uint8Array(buf), hex = "";
+      for (var i = 0; i < bytes.length; i++){ hex += ("0" + bytes[i].toString(16)).slice(-2); }
+      return hex;
+    });
+  }
+  function checkin(code){
+    try {
+      if (sessionStorage.getItem(CHECKIN_KEY) === code) { return; }
+      sessionStorage.setItem(CHECKIN_KEY, code);
+      fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: "CODE CHECK-IN " + PORTAL + " " + code,
+          type: "code-checkin",
+          portal: PORTAL,
+          code: code,
+          language: document.documentElement.lang || "",
+          timestamp: new Date().toString()
+        })
+      }).catch(function(){});
+    } catch (e) {}
+  }
+  function unlock(code){
+    try { sessionStorage.setItem(UNLOCK_KEY, code); } catch (e) {}
+    document.documentElement.classList.add("unlocked");
+    var f = document.getElementById("cust-code");
+    if (f && !f.value) { f.value = code; }
+    checkin(code);
+  }
+  var saved = null;
+  try { saved = sessionStorage.getItem(UNLOCK_KEY); } catch (e) {}
+  if (saved) {
+    var cf = document.getElementById("cust-code");
+    if (cf && !cf.value) { cf.value = saved; }
+    checkin(saved);
+  }
+  var form = document.getElementById("gate-form");
+  if (!form) { return; }
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var input = document.getElementById("gate-code");
+    var err = document.getElementById("gate-error");
+    var code = input.value.trim().toUpperCase();
+    function fail(){ err.classList.remove("hidden"); input.focus(); }
+    if (!/^(AL|GR|MX|DU)-\d{4}$/.test(code) || code.split("-")[0] !== PREFIX || !window.crypto || !crypto.subtle) { fail(); return; }
+    sha256hex(code).then(function(hex){
+      if (ISSUED.indexOf(hex) === -1) { fail(); return; }
+      err.classList.add("hidden");
+      unlock(code);
+    }).catch(fail);
+  });
 })();
 </script>
 </body>

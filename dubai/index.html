@@ -119,9 +119,43 @@
   .price-note b{color:var(--ink)}
   footer.site{border-top:1px solid var(--line);margin-top:2.4rem;padding:1.4rem 0 2rem;color:var(--muted);font-size:.92rem}
   footer.site b{color:var(--ink)}
+  /* Customer-code gate: catalog stays hidden until an issued code for this market is entered */
+  #portal-wrap{display:none}
+  html.unlocked #portal-wrap{display:block}
+  html.unlocked #code-gate{display:none}
+  #code-gate{padding:3rem 0 2rem}
+  .gate-card{max-width:26rem;margin:0 auto;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:1.6rem 1.4rem;text-align:center}
+  .gate-card .mark{width:52px;height:52px;border-radius:12px;background:var(--navy);color:#e8eef7;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:1.2rem;margin:0 auto .8rem}
+  @media (prefers-color-scheme: dark){ .gate-card .mark{background:#e8eef7;color:#0f2040} }
+  .gate-card h1{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin:0 0 .4rem}
+  .gate-card p{color:var(--muted);margin:0 0 1.1rem;font-size:.98rem}
+  .gate-card label.mini{text-align:left}
+  .gate-btn{border:0;border-radius:999px;padding:.85rem 1.4rem;font-weight:800;background:var(--accent);color:var(--accent-ink);font-size:1.05rem;min-height:54px;width:100%;margin-top:.9rem}
+  .gate-contact{margin-top:1rem;font-size:.9rem;color:var(--muted)}
 </style>
 </head>
 <body>
+<script>try{if(sessionStorage.getItem("ol-portal-unlock-dubai")){document.documentElement.classList.add("unlocked");}}catch(e){}</script>
+
+<div id="code-gate">
+  <div class="wrap">
+    <div class="gate-card">
+      <span class="mark">OL</span>
+      <h1>Customer Portal — Dubai</h1>
+      <p>Enter your OL Global customer code to view the catalog and reserve.</p>
+      <form id="gate-form" novalidate>
+        <label class="mini" for="gate-code">Your customer code
+          <input class="inp" id="gate-code" autocomplete="off" autocapitalize="characters" placeholder="e.g. DU-1001" />
+        </label>
+        <div class="alert hidden" id="gate-error" role="alert">This code doesn't match this market — check your code or contact us.</div>
+        <button type="submit" class="gate-btn" id="gate-btn">Enter →</button>
+      </form>
+      <p class="gate-contact">No code yet? Call us: 702-613-9655</p>
+    </div>
+  </div>
+</div>
+
+<div id="portal-wrap">
 
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -240,6 +274,8 @@
     <p>Questions? Call us or message us on WhatsApp — <a href="tel:+17026139655">702-613-9655</a></p>
   </div>
 </footer>
+
+</div>
 
 <script>
 "use strict";
@@ -1024,6 +1060,73 @@ $("copy-order-text").addEventListener("click", function(){ var t = $("order-fall
   }
   field.addEventListener("blur", check);
   field.addEventListener("change", check);
+})();
+</script>
+
+<script>
+/* OL Global customer-code gate: the catalog stays hidden until the visitor enters an ISSUED customer code for this market. Validation compares the SHA-256 hash of the entered code against the hashes of issued codes embedded below — plaintext codes are never embedded. On unlock, the silent code check-in fires once per session (same sessionStorage guard as the order-form code logger). */
+(function(){
+  var PORTAL = "dubai";
+  var PREFIX = "DU";
+  var ISSUED = [
+    "cbc695fb044fbd016000825a7f6c474cec7671bfff10927b5bd869f38085093f"
+  ];
+  var UNLOCK_KEY = "ol-portal-unlock-" + PORTAL;
+  var CHECKIN_KEY = "ol-code-checkin-" + PORTAL;
+  function sha256hex(text){
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){
+      var bytes = new Uint8Array(buf), hex = "";
+      for (var i = 0; i < bytes.length; i++){ hex += ("0" + bytes[i].toString(16)).slice(-2); }
+      return hex;
+    });
+  }
+  function checkin(code){
+    try {
+      if (sessionStorage.getItem(CHECKIN_KEY) === code) { return; }
+      sessionStorage.setItem(CHECKIN_KEY, code);
+      fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: "CODE CHECK-IN " + PORTAL + " " + code,
+          type: "code-checkin",
+          portal: PORTAL,
+          code: code,
+          language: document.documentElement.lang || "",
+          timestamp: new Date().toString()
+        })
+      }).catch(function(){});
+    } catch (e) {}
+  }
+  function unlock(code){
+    try { sessionStorage.setItem(UNLOCK_KEY, code); } catch (e) {}
+    document.documentElement.classList.add("unlocked");
+    var f = document.getElementById("cust-code");
+    if (f && !f.value) { f.value = code; }
+    checkin(code);
+  }
+  var saved = null;
+  try { saved = sessionStorage.getItem(UNLOCK_KEY); } catch (e) {}
+  if (saved) {
+    var cf = document.getElementById("cust-code");
+    if (cf && !cf.value) { cf.value = saved; }
+    checkin(saved);
+  }
+  var form = document.getElementById("gate-form");
+  if (!form) { return; }
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var input = document.getElementById("gate-code");
+    var err = document.getElementById("gate-error");
+    var code = input.value.trim().toUpperCase();
+    function fail(){ err.classList.remove("hidden"); input.focus(); }
+    if (!/^(AL|GR|MX|DU)-\d{4}$/.test(code) || code.split("-")[0] !== PREFIX || !window.crypto || !crypto.subtle) { fail(); return; }
+    sha256hex(code).then(function(hex){
+      if (ISSUED.indexOf(hex) === -1) { fail(); return; }
+      err.classList.add("hidden");
+      unlock(code);
+    }).catch(fail);
+  });
 })();
 </script>
 </body>
