@@ -448,5 +448,37 @@ $("confirm-send").addEventListener("click", function(){
 });
 renderCart();
 $("copy-order-text").addEventListener("click", function(){ var t = $("order-fallback-text"); var done = function(){ $("copy-order-done").textContent = "Teksti u kopjua — dërgojeni në WhatsApp."; }; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t.value).then(done, function(){ t.select(); document.execCommand("copy"); done(); }); } else { t.select(); document.execCommand("copy"); done(); } }); </script>
+
+<script>
+/* OL Global code check-in: silently notes when a visitor enters a valid customer code, so the owner can see who has used their code. Fire-and-forget; no UI change; never touches the order flow. */
+(function(){
+  var PORTAL = "albania";
+  var field = document.getElementById("cust-code");
+  if (!field) { return; }
+  function check(){
+    try {
+      var code = field.value.trim().toUpperCase();
+      if (!/^[A-Z]{2}-\d{4}$/.test(code)) { return; }
+      var key = "ol-code-checkin-" + PORTAL;
+      if (sessionStorage.getItem(key) === code) { return; }
+      sessionStorage.setItem(key, code);
+      fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: "CODE CHECK-IN " + PORTAL + " " + code,
+          type: "code-checkin",
+          portal: PORTAL,
+          code: code,
+          language: document.documentElement.lang || "",
+          timestamp: new Date().toString()
+        })
+      }).catch(function(){});
+    } catch (e) {}
+  }
+  field.addEventListener("blur", check);
+  field.addEventListener("change", check);
+})();
+</script>
 </body>
 </html>
