@@ -132,6 +132,17 @@
   .gate-card label.mini{text-align:left}
   .gate-btn{border:0;border-radius:999px;padding:.85rem 1.4rem;font-weight:800;background:var(--accent);color:var(--accent-ink);font-size:1.05rem;min-height:54px;width:100%;margin-top:.9rem}
   .gate-contact{margin-top:1rem;font-size:.9rem;color:var(--muted)}
+
+.done-overlay{position:fixed;inset:0;background:rgba(8,35,18,.62);display:flex;align-items:center;justify-content:center;z-index:9999;padding:1rem}
+.done-card{background:#fff;border-radius:20px;padding:2.2rem 1.6rem 1.8rem;text-align:center;max-width:430px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.done-check{width:92px;height:92px;margin:0 auto 1rem;border-radius:50%;background:#1d9e4b;color:#fff;font-size:52px;line-height:92px;font-weight:800}
+.done-card h2{font-size:1.65rem;margin:.2rem 0 .5rem;color:#0d5c2a;letter-spacing:.01em}
+.done-ref{font-size:1.25rem;font-weight:800;margin:.3rem 0 .6rem}
+.done-sub{color:#444;margin:0 0 1.3rem}
+.send-overlay{position:fixed;inset:0;background:rgba(20,20,20,.55);display:flex;align-items:center;justify-content:center;z-index:9998;padding:1rem}
+.send-card{background:#fff;border-radius:16px;padding:1.8rem 1.5rem;text-align:center;max-width:360px;width:100%}
+.send-spin{width:54px;height:54px;margin:0 auto .9rem;border-radius:50%;border:6px solid #d8e8dc;border-top-color:#1d9e4b;animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -675,6 +686,7 @@ SECTIONS.forEach(function(sec){
   });
 })();
 
+$("done-close").addEventListener("click", function(){ $("done-overlay").classList.add("hidden"); });
 function cartCount(){
   return Object.keys(cart).reduce(function(a, k){ return a + cart[k]; }, 0);
 }
@@ -764,7 +776,7 @@ $("confirm-send").addEventListener("click", function(){
   var subject = (test ? "ΔΟΚΙΜΗ (TEST) — " : "") + "Κράτηση " + pendingRef + " — " + name + (code ? " (" + code + ")" : "");
   var phoneFlag = window.__olPhoneFlag ? window.__olPhoneFlag(phone) : null;
   if (phoneFlag) { subject = "⚠️ PHONE-FLAG " + subject; }
-  var orderText = lines.join(String.fromCharCode(10)); var btn = $("confirm-send"); btn.disabled = true; btn.textContent = "Αποστολή…"; (function(){ var opts = { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.assign({ message: orderText, _subject: subject }, phoneFlag ? { phone_flag: phoneFlag } : {})) }; function attempt(n){ return fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", opts).then(function(res){ if(!res.ok && n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } return res; }).catch(function(err){ if(n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } throw err; }); } return attempt(1); })().then(function(res){ return res.json(); }).then(function(data){ if (!data || (data.success !== "true" && data.success !== true)) { throw new Error("send failed"); } $("review-panel").classList.add("hidden"); $("success-ref").textContent = "Αρ. κράτησης: " + pendingRef + "."; $("success-panel").classList.remove("hidden"); $("success-panel").scrollIntoView({ behavior: "smooth", block: "center" }); cart = {}; pendingRef = null; renderCart(); document.querySelectorAll(".in-cart").forEach(function(n){ n.classList.add("hidden"); }); }).catch(function(){ $("order-fallback").classList.remove("hidden"); $("order-fallback-text").value = orderText; $("order-fallback").scrollIntoView({ behavior: "smooth", block: "center" }); }).finally(function(){ btn.disabled = false; btn.textContent = "Ναι, κράτηση — αποστολή κράτησης"; });
+  var orderText = lines.join(String.fromCharCode(10)); var btn = $("confirm-send"); btn.disabled = true; $("sending-overlay").classList.remove("hidden"); btn.textContent = "Αποστολή…"; (function(){ var opts = { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.assign({ message: orderText, _subject: subject }, phoneFlag ? { phone_flag: phoneFlag } : {})) }; function attempt(n){ return fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", opts).then(function(res){ if(!res.ok && n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } return res; }).catch(function(err){ if(n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } throw err; }); } return attempt(1); })().then(function(res){ return res.json(); }).then(function(data){ if (!data || (data.success !== "true" && data.success !== true)) { throw new Error("send failed"); } $("review-panel").classList.add("hidden"); $("success-ref").textContent = "Αρ. κράτησης: " + pendingRef + "."; $("success-panel").classList.remove("hidden"); $("sending-overlay").classList.add("hidden"); $("done-ref").textContent = $("success-ref").textContent; $("done-overlay").classList.remove("hidden"); $("success-panel").scrollIntoView({ behavior: "smooth", block: "center" }); cart = {}; pendingRef = null; renderCart(); document.querySelectorAll(".in-cart").forEach(function(n){ n.classList.add("hidden"); }); }).catch(function(){ $("sending-overlay").classList.add("hidden"); $("order-fallback").classList.remove("hidden"); $("order-fallback-text").value = orderText; $("order-fallback").scrollIntoView({ behavior: "smooth", block: "center" }); }).finally(function(){ btn.disabled = false; btn.textContent = "Ναι, κράτηση — αποστολή κράτησης"; });
 });
 renderCart();
 $("copy-order-text").addEventListener("click", function(){ var t = $("order-fallback-text"); var done = function(){ $("copy-order-done").textContent = "Το κείμενο αντιγράφηκε — στείλτε το στο WhatsApp."; }; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t.value).then(done, function(){ t.select(); document.execCommand("copy"); done(); }); } else { t.select(); document.execCommand("copy"); done(); } }); </script>
@@ -889,5 +901,8 @@ window.__olPhoneFlag = function(phone){
   } catch (e) { return null; }
 };
 </script>
+
+<div id="sending-overlay" class="send-overlay hidden"><div class="send-card"><div class="send-spin"></div><p style="font-weight:700;font-size:1.15rem;margin:.2rem 0 .3rem">Αποστολή…</p><p style="color:#555;margin:0">Παρακαλώ περιμένετε — μην κλείσετε τη σελίδα.</p></div></div>
+<div id="done-overlay" class="done-overlay hidden"><div class="done-card"><div class="done-check">✓</div><h2>Η ΚΡΑΤΗΣΗ ΟΛΟΚΛΗΡΩΘΗΚΕ!</h2><p class="done-ref" id="done-ref"></p><p class="done-sub">Ευχαριστούμε! Η κράτησή σας καταχωρήθηκε με επιτυχία. Θα επικοινωνήσουμε μαζί σας σύντομα για τα επόμενα βήματα.</p><button type="button" class="send-btn" id="done-close">OK ✓</button></div></div>
 </body>
 </html>
