@@ -879,6 +879,15 @@ var SECTIONS = [
   }
 ];
 
+/* In-transit stock: packages on their way to this market, added by OL Global on request.
+   Items here are reservable like regular stock and are marked as in transit in the order. */
+var TRANSIT_SECTIONS = [
+  { title: "🚚 In Transit", transit: true, items: [
+  ]}
+];
+TRANSIT_SECTIONS.forEach(function(sec){ sec.items.forEach(function(it){ it.transit = true; }); });
+SECTIONS = SECTIONS.concat(TRANSIT_SECTIONS);
+
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function describe(it){
@@ -887,6 +896,7 @@ function describe(it){
   if (it.color) parts.push(it.color);
   if (it.carrier) parts.push(it.carrier);
   parts.push(it.grade);
+  if (it.transit) parts.push("In transit");
   return parts.join(" · ");
 }
 
@@ -903,7 +913,7 @@ SECTIONS.forEach(function(sec){
   var head = document.createElement("div");
   head.className = "sec-head";
   head.innerHTML = '<h2 class="sec">' + esc(sec.title) + '</h2>' +
-    '<span class="sec-count">' + sec.items.length + ' models · ' + units + ' pieces in stock</span>';
+    '<span class="sec-count">' + sec.items.length + ' models · ' + units + (sec.transit ? ' pieces in transit' : ' pieces in stock') + '</span>';
   wrap.appendChild(head);
   var grid = document.createElement("div");
   grid.className = "items";
@@ -919,7 +929,7 @@ SECTIONS.forEach(function(sec){
       (specs.length ? '<p class="specs">' + esc(specs.join(" · ")) + '</p>' : '') +
       '<div class="row2">' +
         '<span><span class="grade-pill">' + esc(it.grade) + '</span> ' +
-        '<span class="stock-pill' + (it.qty <= 1 ? ' low' : '') + '">' + (it.qty <= 1 ? 'Only ' + it.qty + ' piece' : it.qty + ' pieces in stock') + '</span></span>' +
+        '<span class="stock-pill' + (it.qty <= 1 ? ' low' : '') + '">' + (sec.transit ? '🚚 In transit · ' + it.qty + ' pieces' : (it.qty <= 1 ? 'Only ' + it.qty + ' piece' : it.qty + ' pieces in stock')) + '</span></span>' +
       '</div>' +
       '<div class="row2">' +
         '<span class="qty-ctl"><button type="button" class="step-btn q-minus" aria-label="Decrease quantity">−</button><span class="qty-num">1</span><button type="button" class="step-btn q-plus" aria-label="Increase quantity">+</button></span>' +
