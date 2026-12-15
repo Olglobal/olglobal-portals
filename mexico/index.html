@@ -820,6 +820,8 @@ $("copy-order-text").addEventListener("click", function(){ var t = $("order-fall
     var input = document.getElementById("gate-code");
     var err = document.getElementById("gate-error");
     var code = input.value.trim().toUpperCase();
+    code = code.replace(/\s+/g, "");
+    if (/^(AL|GR|MX|DU)[0-9]{4}$/.test(code)) { code = code.slice(0, 2) + "-" + code.slice(2); }
     function fail(){ err.classList.remove("hidden"); input.focus(); }
     if (!/^(AL|GR|MX|DU)-\d{4}$/.test(code) || code.split("-")[0] !== PREFIX || !window.crypto || !crypto.subtle) { fail(); return; }
     sha256hex(code).then(function(hex){
