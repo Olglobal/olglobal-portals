@@ -233,6 +233,10 @@
     <section class="block" aria-label="Stock">
       <h2 class="sec"><span class="step-dot">2</span> Choose devices and add them to your reservation</h2>
       <div class="price-note">💵 <b>Prices are confirmed by our team</b> when we prepare your reservation — the invoice with the final price is sent to your group.</div>
+      <div style="margin:.9rem 0 .2rem">
+        <input class="inp" id="catalog-search" type="text" inputmode="search" autocomplete="off" placeholder="Search models… e.g. iPhone 17 Pro" />
+      </div>
+      <p class="hint hidden" id="search-noresults">No models found for this search — try a different model name.</p>
       <div id="stock"></div>
     </section>
 
@@ -939,6 +943,29 @@ SECTIONS.forEach(function(sec){
   wrap.appendChild(grid);
   stockEl.appendChild(wrap);
 });
+
+/* Catalog search: filters the item cards live as the customer types (model, storage, color, carrier, grade). */
+(function(){
+  var input = $("catalog-search");
+  if (!input) { return; }
+  var noRes = $("search-noresults");
+  input.addEventListener("input", function(){
+    var tokens = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var anyVisible = false;
+    stockEl.querySelectorAll(":scope > div").forEach(function(wrap){
+      var vis = 0;
+      wrap.querySelectorAll(".item").forEach(function(card){
+        var txt = card.textContent.toLowerCase();
+        var hit = tokens.every(function(t){ return txt.indexOf(t) !== -1; });
+        card.style.display = hit ? "" : "none";
+        if (hit) { vis++; }
+      });
+      wrap.style.display = vis ? "" : "none";
+      if (vis) { anyVisible = true; }
+    });
+    if (noRes) { noRes.classList.toggle("hidden", anyVisible || tokens.length === 0); }
+  });
+})();
 
 function cartCount(){
   return Object.keys(cart).reduce(function(a, k){ return a + cart[k]; }, 0);

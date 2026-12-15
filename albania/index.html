@@ -233,6 +233,10 @@
     <section class="block" aria-label="Stoku">
       <h2 class="sec"><span class="step-dot">2</span> Zgjidhni pajisjet dhe shtojini në rezervim</h2>
       <div class="price-note">💶 <b>Çmimet konfirmohen nga ekipi ynë</b> kur përgatisim rezervimin tuaj — fatura me çmimin përfundimtar dërgohet në grupin tuaj.</div>
+      <div style="margin:.9rem 0 .2rem">
+        <input class="inp" id="catalog-search" type="text" inputmode="search" autocomplete="off" placeholder="Kërko modelin… p.sh. iPhone 17 Pro" />
+      </div>
+      <p class="hint hidden" id="search-noresults">Asnjë model nuk u gjet për këtë kërkim — provoni një emër tjetër modeli.</p>
       <div id="stock"></div>
     </section>
 
@@ -393,6 +397,29 @@ SECTIONS.forEach(function(sec){
   wrap.appendChild(grid);
   stockEl.appendChild(wrap);
 });
+
+/* Catalog search: filters the item cards live as the customer types (model, storage, color, carrier, grade). */
+(function(){
+  var input = $("catalog-search");
+  if (!input) { return; }
+  var noRes = $("search-noresults");
+  input.addEventListener("input", function(){
+    var tokens = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var anyVisible = false;
+    stockEl.querySelectorAll(":scope > div").forEach(function(wrap){
+      var vis = 0;
+      wrap.querySelectorAll(".item").forEach(function(card){
+        var txt = card.textContent.toLowerCase();
+        var hit = tokens.every(function(t){ return txt.indexOf(t) !== -1; });
+        card.style.display = hit ? "" : "none";
+        if (hit) { vis++; }
+      });
+      wrap.style.display = vis ? "" : "none";
+      if (vis) { anyVisible = true; }
+    });
+    if (noRes) { noRes.classList.toggle("hidden", anyVisible || tokens.length === 0); }
+  });
+})();
 
 function cartCount(){
   return Object.keys(cart).reduce(function(a, k){ return a + cart[k]; }, 0);
