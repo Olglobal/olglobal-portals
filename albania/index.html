@@ -534,10 +534,8 @@ $("send-order").addEventListener("click", function(){
     line.innerHTML = '<div><div class="cl-name">' + esc(describe(it)) + '</div></div><b>× ' + cart[k] + '</b>';
     box.appendChild(line);
   });
-  $("review-total").textContent = cartCount() + " copë";
   $("success-panel").classList.add("hidden");
-  $("review-panel").classList.remove("hidden");
-  $("review-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+  $("confirm-send").click();
 });
 $("back-edit").addEventListener("click", function(){
   $("review-panel").classList.add("hidden");
