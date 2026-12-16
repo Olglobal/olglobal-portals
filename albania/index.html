@@ -472,7 +472,7 @@ SECTIONS.forEach(function(sec){
   });
 })();
 
-$("done-close").addEventListener("click", function(){ $("done-overlay").classList.add("hidden"); });
+document.addEventListener("DOMContentLoaded", function(){ var dc = $("done-close"); if (dc) { dc.addEventListener("click", function(){ $("done-overlay").classList.add("hidden"); }); } });
 function cartCount(){
   return Object.keys(cart).reduce(function(a, k){ return a + cart[k]; }, 0);
 }
