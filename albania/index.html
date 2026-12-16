@@ -89,6 +89,7 @@
   .item{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem}
   .item h3{margin:0;font-size:1.08rem}
   .item .specs{color:var(--muted);font-size:.92rem;margin:0}
+  .item .price{font-size:1.12rem;font-weight:800;margin:0}
   .item .row2{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-top:auto;padding-top:.35rem}
   .stock-pill{display:inline-block;border-radius:999px;padding:.3rem .7rem;font-size:.82rem;font-weight:700;background:var(--surface2);color:var(--ink)}
   .stock-pill.low{background:var(--amber-bg);color:var(--amber)}
@@ -243,7 +244,7 @@
 
     <section class="block" aria-label="Stoku">
       <h2 class="sec"><span class="step-dot">2</span> Zgjidhni pajisjet dhe shtojini në rezervim</h2>
-      <div class="price-note">💶 <b>Çmimet konfirmohen nga ekipi ynë</b> kur përgatisim rezervimin tuaj — fatura me çmimin përfundimtar dërgohet në grupin tuaj.</div>
+      <div class="price-note">💶 <b>Çmimet shfaqen në kartat e artikujve rrugës.</b> Për artikujt pa çmim, çmimi konfirmohet nga ekipi ynë kur përgatisim rezervimin tuaj.</div>
       <div style="margin:.9rem 0 .2rem">
         <input class="inp" id="catalog-search" type="text" inputmode="search" autocomplete="off" placeholder="Kërko modelin… p.sh. iPhone 17 Pro" />
       </div>
@@ -348,33 +349,33 @@ var SECTIONS = [
    Items here are reservable like regular stock and are marked as in transit in the order. */
 var TRANSIT_SECTIONS = [
   { title: "🚚 Rrugës · Të Rinj", transit: true, items: [
-    { model:"iPhone 18 Pro Max", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:12 },
-    { model:"iPhone 18 Pro Max", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Aktivizuar", qty:13 },
-    { model:"iPhone 18 Pro Max", cap:"512GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:2 },
-    { model:"iPhone 18 Pro Max", cap:"512GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Aktivizuar", qty:3 },
-    { model:"iPhone 18 Pro", cap:"512GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
-    { model:"iPhone 17 Pro Max", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
-    { model:"iPhone 17 Pro", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:6 },
-    { model:"iPhone 17 Pro", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Aktivizuar", qty:1 },
-    { model:"iPhone 17E", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:2 },
-    { model:"iPhone Duo", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 }
+    { model:"iPhone 18 Pro Max", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1, price:1250 },
+    { model:"iPhone 18 Pro Max", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Aktivizuar", qty:1, price:1190 },
+    { model:"iPhone 18 Pro Max", cap:"512GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:, price:1460 },
+    { model:"iPhone 18 Pro Max", cap:"512GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Aktivizuar", qty:, price:1400 },
+    { model:"iPhone 18 Pro", cap:"512GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:, price:1360 },
+    { model:"iPhone 17 Pro Max", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:, price:1055 },
+    { model:"iPhone 17 Pro", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:, price:965 },
+    { model:"iPhone 17 Pro", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Aktivizuar", qty:, price:920 },
+    { model:"iPhone 17E", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:, price:545 },
+    { model:"iPhone Duo", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:, price:2040 }
   ]},
   { title: "🚚 Rrugës · HSO/A", transit: true, items: [
-    { model:"iPhone Duo", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:4 },
-    { model:"iPhone Duo", cap:"512GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:3 },
-    { model:"iPhone 18 Pro Max", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:21 },
-    { model:"iPhone 18 Pro Max", cap:"512GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:7 },
-    { model:"iPhone 18 Pro Max", cap:"1TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:5 },
-    { model:"iPhone 18 Pro Max", cap:"2TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:5 },
-    { model:"iPhone 18 Pro", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:8 },
-    { model:"iPhone 18 Pro", cap:"2TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:2 },
-    { model:"iPhone 17 Pro Max", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:17 },
-    { model:"iPhone 17 Pro Max", cap:"512GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:2 },
-    { model:"iPhone 17 Pro Max", cap:"2TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:2 },
-    { model:"iPhone 17 Pro", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:4 },
-    { model:"iPhone 17 Pro", cap:"1TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:1 },
-    { model:"iPhone 17", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:2 },
-    { model:"iPhone 17E", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:2 }
+    { model:"iPhone Duo", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:1810 },
+    { model:"iPhone Duo", cap:"512GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:1910 },
+    { model:"iPhone 18 Pro Max", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:2, price:1145 },
+    { model:"iPhone 18 Pro Max", cap:"512GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:1285 },
+    { model:"iPhone 18 Pro Max", cap:"1TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:1560 },
+    { model:"iPhone 18 Pro Max", cap:"2TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:1820 },
+    { model:"iPhone 18 Pro", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:1025 },
+    { model:"iPhone 18 Pro", cap:"2TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:1550 },
+    { model:"iPhone 17 Pro Max", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:1, price:930 },
+    { model:"iPhone 17 Pro Max", cap:"512GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:1000 },
+    { model:"iPhone 17 Pro Max", cap:"2TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:1170 },
+    { model:"iPhone 17 Pro", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:870 },
+    { model:"iPhone 17 Pro", cap:"1TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:1050 },
+    { model:"iPhone 17", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:665 },
+    { model:"iPhone 17E", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:, price:445 }
   ]}
 ];
 TRANSIT_SECTIONS.forEach(function(sec){ sec.items.forEach(function(it){ it.transit = true; }); });
@@ -388,6 +389,7 @@ function describe(it){
   if (it.color) parts.push(it.color);
   if (it.carrier) parts.push(it.carrier);
   parts.push(it.grade);
+  if (it.price) parts.push("€" + it.price);
   if (it.transit) parts.push("Rrugës");
   return parts.join(" · ");
 }
@@ -419,6 +421,7 @@ SECTIONS.forEach(function(sec){
     card.innerHTML =
       '<h3>' + esc(it.model) + '</h3>' +
       (specs.length ? '<p class="specs">' + esc(specs.join(" · ")) + '</p>' : '') +
+      (it.price ? '<p class="price">€' + String(it.price).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + '</p>' : '') +
       '<div class="row2">' +
         '<span><span class="grade-pill">' + esc(it.grade) + '</span> ' +
         '<span class="stock-pill' + (it.qty <= 1 ? ' low' : '') + '">' + (sec.transit ? '🚚 Rrugës · ' + it.qty + ' copë' : (it.qty <= 1 ? 'Vetëm ' + it.qty + ' copë' : it.qty + ' copë në stok')) + '</span></span>' +
