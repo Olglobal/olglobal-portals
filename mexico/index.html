@@ -686,7 +686,7 @@ SECTIONS.forEach(function(sec){
   });
 })();
 
-$("done-close").addEventListener("click", function(){ $("done-overlay").classList.add("hidden"); });
+document.addEventListener("DOMContentLoaded", function(){ var dc = $("done-close"); if (dc) { dc.addEventListener("click", function(){ $("done-overlay").classList.add("hidden"); }); } });
 function cartCount(){
   return Object.keys(cart).reduce(function(a, k){ return a + cart[k]; }, 0);
 }
@@ -748,10 +748,8 @@ $("send-order").addEventListener("click", function(){
     line.innerHTML = '<div><div class="cl-name">' + esc(describe(it)) + '</div></div><b>× ' + cart[k] + '</b>';
     box.appendChild(line);
   });
-  $("review-total").textContent = cartCount() + " piezas";
   $("success-panel").classList.add("hidden");
-  $("review-panel").classList.remove("hidden");
-  $("review-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+  $("confirm-send").click();
 });
 $("back-edit").addEventListener("click", function(){
   $("review-panel").classList.add("hidden");
