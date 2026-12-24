@@ -1076,7 +1076,7 @@ $("confirm-send").addEventListener("click", function(){
   var subject = (test ? "TEST — " : "") + "Reservation " + pendingRef + " — " + name + (code ? " (" + code + ")" : "");
   var phoneFlag = window.__olPhoneFlag ? window.__olPhoneFlag(phone) : null;
   if (phoneFlag) { subject = "⚠️ PHONE-FLAG " + subject; }
-  var orderText = lines.join(String.fromCharCode(10)); var btn = $("confirm-send"); btn.disabled = true; $("sending-overlay").classList.remove("hidden"); btn.textContent = "Sending…"; (function(){ var opts = { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.assign({ message: orderText, _subject: subject }, phoneFlag ? { phone_flag: phoneFlag } : {})) }; function attempt(n){ return fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", opts).then(function(res){ if(!res.ok && n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } return res; }).catch(function(err){ if(n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } throw err; }); } return attempt(1); })().then(function(res){ return res.json(); }).then(function(data){ if (!data || (data.success !== "true" && data.success !== true)) { throw new Error("send failed"); } $("review-panel").classList.add("hidden"); $("success-ref").textContent = "Reservation no.: " + pendingRef + "."; $("success-panel").classList.remove("hidden"); $("sending-overlay").classList.add("hidden"); $("done-ref").textContent = $("success-ref").textContent; $("done-overlay").classList.remove("hidden"); $("success-panel").scrollIntoView({ behavior: "smooth", block: "center" }); cart = {}; pendingRef = null; renderCart(); document.querySelectorAll(".in-cart").forEach(function(n){ n.classList.add("hidden"); }); }).catch(function(){ $("sending-overlay").classList.add("hidden"); $("order-fallback").classList.remove("hidden"); $("order-fallback-text").value = orderText; $("order-fallback").scrollIntoView({ behavior: "smooth", block: "center" }); }).finally(function(){ btn.disabled = false; btn.textContent = "Yes, reserve — send reservation"; });
+  var orderText = lines.join(String.fromCharCode(10)); var btn = $("confirm-send"); btn.disabled = true; $("sending-overlay").classList.remove("hidden"); btn.textContent = "Sending…"; (function(){ var opts = { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.assign({ access_key: "6eab0abc-a810-4a0e-bcfb-0deb5ec6e192", subject: subject, message: orderText }, phoneFlag ? { phone_flag: phoneFlag } : {})) }; function attempt(n){ return fetch("https://api.web3forms.com/submit", opts).then(function(res){ if(!res.ok && n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } return res; }).catch(function(err){ if(n<3){ return new Promise(function(r){ setTimeout(r, 2500); }).then(function(){ return attempt(n+1); }); } throw err; }); } return attempt(1); })().then(function(res){ return res.json(); }).then(function(data){ if (!data || (data.success !== "true" && data.success !== true)) { throw new Error("send failed"); } $("review-panel").classList.add("hidden"); $("success-ref").textContent = "Reservation no.: " + pendingRef + "."; $("success-panel").classList.remove("hidden"); $("sending-overlay").classList.add("hidden"); $("done-ref").textContent = $("success-ref").textContent; $("done-overlay").classList.remove("hidden"); $("success-panel").scrollIntoView({ behavior: "smooth", block: "center" }); cart = {}; pendingRef = null; renderCart(); document.querySelectorAll(".in-cart").forEach(function(n){ n.classList.add("hidden"); }); }).catch(function(){ $("sending-overlay").classList.add("hidden"); $("order-fallback").classList.remove("hidden"); $("order-fallback-text").value = orderText; $("order-fallback").scrollIntoView({ behavior: "smooth", block: "center" }); }).finally(function(){ btn.disabled = false; btn.textContent = "Yes, reserve — send reservation"; });
 });
 renderCart();
 $("copy-order-text").addEventListener("click", function(){ var t = $("order-fallback-text"); var done = function(){ $("copy-order-done").textContent = "Text copied — send it on WhatsApp."; }; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t.value).then(done, function(){ t.select(); document.execCommand("copy"); done(); }); } else { t.select(); document.execCommand("copy"); done(); } }); </script>
@@ -1094,11 +1094,11 @@ $("copy-order-text").addEventListener("click", function(){ var t = $("order-fall
       var key = "ol-code-checkin-" + PORTAL;
       if (sessionStorage.getItem(key) === code) { return; }
       sessionStorage.setItem(key, code);
-      fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", {
+      fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
-          _subject: "CODE CHECK-IN " + PORTAL + " " + code,
+          access_key: "6eab0abc-a810-4a0e-bcfb-0deb5ec6e192", subject: "CODE CHECK-IN " + PORTAL + " " + code,
           type: "code-checkin",
           portal: PORTAL,
           code: code,
@@ -1135,11 +1135,11 @@ $("copy-order-text").addEventListener("click", function(){ var t = $("order-fall
     try {
       if (sessionStorage.getItem(CHECKIN_KEY) === code) { return; }
       sessionStorage.setItem(CHECKIN_KEY, code);
-      fetch("https://formsubmit.co/ajax/astro-olglobal@muse.ai", {
+      fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
-          _subject: "CODE CHECK-IN " + PORTAL + " " + code,
+          access_key: "6eab0abc-a810-4a0e-bcfb-0deb5ec6e192", subject: "CODE CHECK-IN " + PORTAL + " " + code,
           type: "code-checkin",
           portal: PORTAL,
           code: code,
