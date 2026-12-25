@@ -622,13 +622,14 @@ window.__olPhoneFlag = function(phone){
 (function(){
   var PORTAL = "mexico";
   var KEY = "ol-portal-unlock-" + PORTAL;
+  var NAMES = {};
   function render(code){
     if (document.getElementById("ol-wm")) { return; }
     var wm = document.createElement("div");
     wm.id = "ol-wm";
     wm.setAttribute("aria-hidden", "true");
     wm.style.cssText = "position:fixed;inset:-45%;z-index:60;pointer-events:none;overflow:hidden;transform:rotate(-24deg);display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;";
-    var label = code + " \u00b7 OL GLOBAL \u00b7";
+    var label = (NAMES[code] || code) + " \u00b7 OL GLOBAL \u00b7";
     var html = "";
     for (var i = 0; i < 300; i++){ html += '<span style="font:700 15px/1 system-ui,sans-serif;letter-spacing:.12em;color:rgba(95,110,135,.14);padding:36px 30px;white-space:nowrap;">' + label + '</span>'; }
     wm.innerHTML = html;
