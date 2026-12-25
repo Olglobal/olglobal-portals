@@ -658,5 +658,33 @@ window.__olPhoneFlag = function(phone){
 
 <div id="sending-overlay" class="send-overlay hidden"><div class="send-card"><div class="send-spin"></div><p style="font-weight:700;font-size:1.15rem;margin:.2rem 0 .3rem">Duke dërguar…</p><p style="color:#555;margin:0">Ju lutem prisni — mos e mbyllni faqen.</p></div></div>
 <div id="done-overlay" class="done-overlay hidden"><div class="done-card"><div class="done-check">✓</div><h2>REZERVIMI U KRYE!</h2><p class="done-ref" id="done-ref"></p><p class="done-sub">Faleminderit! Rezervimi juaj u regjistrua me sukses. Do t'ju kontaktojmë së shpejti për hapat e radhës.</p><button type="button" class="send-btn" id="done-close">OK ✓</button></div></div>
+
+<script>
+/* OL Global screenshot watermark: once a visitor unlocks with their customer code, that code is tiled faintly across the whole page, so any screenshot shows whose code was on screen. Display only - pointer-events none, never blocks the catalog. */
+(function(){
+  var PORTAL = "albania";
+  var KEY = "ol-portal-unlock-" + PORTAL;
+  function render(code){
+    if (document.getElementById("ol-wm")) { return; }
+    var wm = document.createElement("div");
+    wm.id = "ol-wm";
+    wm.setAttribute("aria-hidden", "true");
+    wm.style.cssText = "position:fixed;inset:-45%;z-index:60;pointer-events:none;overflow:hidden;transform:rotate(-24deg);display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;";
+    var label = code + " \u00b7 OL GLOBAL \u00b7";
+    var html = "";
+    for (var i = 0; i < 300; i++){ html += '<span style="font:700 15px/1 system-ui,sans-serif;letter-spacing:.12em;color:rgba(95,110,135,.14);padding:36px 30px;white-space:nowrap;">' + label + '</span>'; }
+    wm.innerHTML = html;
+    document.body.appendChild(wm);
+  }
+  function check(){
+    try { var code = sessionStorage.getItem(KEY); if (code) { render(code); return true; } } catch (e) {}
+    return false;
+  }
+  if (!check()){
+    var t = setInterval(function(){ if (check()){ clearInterval(t); } }, 600);
+    setTimeout(function(){ clearInterval(t); }, 1800000);
+  }
+})();
+</script>
 </body>
 </html>
