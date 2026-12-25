@@ -301,7 +301,16 @@ var WA_NUMBER = "17252986929";
 /* Stoku live nga fleta e inventarit për Shqipërinë (lexuar më 11 dhjetor 2026).
    Kolonat Çmimi $ / Çmimi € në fletë janë bosh për çdo rresht, prandaj këtu
    nuk shfaqet asnjë çmim — çmimi konfirmohet nga ekipi dhe vjen me faturën. */
-var SECTIONS = [];
+var SECTIONS = [
+  { title: "📦 Në Stok · Las Vegas", items: [
+    { model:"iPhone Duo", cap:"2TB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
+    { model:"iPhone Duo", cap:"1TB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
+    { model:"iPhone Duo", cap:"512GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
+    { model:"iPhone 16 Pro", cap:"256GB", color:"", carrier:"Unlocked", grade:"Grada A", qty:3 },
+    { model:"iPhone 16", cap:"128GB", color:"", carrier:"Unlocked", grade:"Grada A", qty:1 },
+    { model:"iPhone 14 Pro", cap:"128GB", color:"", carrier:"Unlocked", grade:"Grada B-", qty:1 }
+  ]}
+];
 
 /* In-transit stock: packages on their way to this market, added by OL Global on request.
    Items here are reservable like regular stock and are marked as in transit in the order. */
@@ -309,23 +318,30 @@ var TRANSIT_SECTIONS = [
   { title: "🚚 Rrugës · Të Rinj", transit: true, items: [
     { model:"iPhone 17E", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:2, price:545 },
     { model:"iPhone Duo", cap:"256GB", color:"", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1, price:2040 },
-    { model:"iPhone 18 Pro Max", cap:"256GB", color:"Burgundy", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:27 },
+    { model:"iPhone 18 Pro Max", cap:"256GB", color:"Burgundy", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:28 },
     { model:"iPhone 18 Pro Max", cap:"256GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:15 },
     { model:"iPhone 18 Pro Max", cap:"256GB", color:"Silver", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
-    { model:"iPhone 18 Pro Max", cap:"512GB", color:"Burgundy", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:4 },
-    { model:"iPhone 18 Pro", cap:"256GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:6 },
-    { model:"iPhone 18 Pro", cap:"256GB", color:"Burgundy", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:4 },
+    { model:"iPhone 18 Pro Max", cap:"512GB", color:"Burgundy", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:11 },
+    { model:"iPhone 18 Pro", cap:"256GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:7 },
+    { model:"iPhone 18 Pro", cap:"256GB", color:"Burgundy", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:5 },
     { model:"iPhone 17 Pro Max", cap:"256GB", color:"Deep Blue", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:2 },
     { model:"iPhone 17 Pro Max", cap:"256GB", color:"Cosmic Orange", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:2 },
     { model:"iPhone 17 Pro", cap:"256GB", color:"Cosmic Orange", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
     { model:"iPhone 17", cap:"256GB", color:"Sage", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:2 },
     { model:"iPhone 17", cap:"256GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
-    { model:"iPhone 17", cap:"256GB", color:"Lavender", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
+    { model:"iPhone 17", cap:"256GB", color:"Lavender", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:2 },
     { model:"iPhone Air", cap:"256GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
     { model:"iPhone 16", cap:"128GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:5 },
     { model:"iPhone 15", cap:"128GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:3 },
     { model:"iPhone Duo", cap:"512GB", color:"Star White", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
-    { model:"iPhone Duo", cap:"256GB", color:"Star White", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 }
+    { model:"iPhone Duo", cap:"256GB", color:"Star White", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
+    { model:"iPhone 18 Pro Max", cap:"256GB", color:"Glacier", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:2 },
+    { model:"iPhone 18 Pro Max", cap:"512GB", color:"Glacier", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
+    { model:"iPhone 18 Pro Max", cap:"512GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1 },
+    { model:"iPhone 18 Pro Max", cap:"1TB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:2 },
+    { model:"iPhone 18 Pro", cap:"512GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:7 },
+    { model:"iPhone 18 Pro", cap:"512GB", color:"Silver", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:3 },
+    { model:"iPhone 18 Pro", cap:"256GB", color:"Glacier", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:2 }
   ]},
   { title: "🚚 Rrugës · HSO/A", transit: true, items: [
     { model:"iPhone Duo", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:4, price:1810 },
@@ -334,7 +350,11 @@ var TRANSIT_SECTIONS = [
     { model:"iPhone 17 Pro Max", cap:"512GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:2, price:1000 },
     { model:"iPhone 17 Pro Max", cap:"2TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:2, price:1170 },
     { model:"iPhone 17 Pro", cap:"1TB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:1, price:1050 },
-    { model:"iPhone 17E", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:2, price:445 }
+    { model:"iPhone 17E", cap:"256GB", color:"", carrier:"Unlocked", grade:"HSO/A", qty:2, price:445 },
+    { model:"iPhone 17 Pro Max", cap:"256GB", color:"Cosmic Orange", carrier:"Unlocked", grade:"HSO/A", qty:3 },
+    { model:"iPhone 17 Pro Max", cap:"1TB", color:"Cosmic Orange", carrier:"Unlocked", grade:"HSO/A", qty:1 },
+    { model:"iPhone 18 Pro Max", cap:"2TB", color:"Black", carrier:"Unlocked", grade:"HSO/A", qty:1 },
+    { model:"iPhone 18 Pro Max", cap:"2TB", color:"Glacier", carrier:"Unlocked", grade:"HSO/A", qty:1 }
   ]},
   { title: "🚚 Rrugës · Kuti e Hapur", transit: true, items: [
     { model:"iPhone 18 Pro Max", cap:"256GB", color:"Burgundy", carrier:"Unlocked", grade:"I ri (i hapur) · Aktivizuar", qty:16 },
@@ -352,7 +372,12 @@ var TRANSIT_SECTIONS = [
     { model:"iPhone 17 Pro Max", cap:"1TB", color:"", carrier:"Unlocked", grade:"Grada A", qty:1 },
     { model:"iPhone 17 Pro", cap:"256GB", color:"", carrier:"Unlocked", grade:"Grada A", qty:3 },
     { model:"iPhone 17 Pro", cap:"256GB", color:"", carrier:"Unlocked", grade:"Grada B", qty:1 },
-    { model:"iPhone Air", cap:"512GB", color:"", carrier:"Unlocked", grade:"Grada A", qty:1 }
+    { model:"iPhone Air", cap:"512GB", color:"", carrier:"Unlocked", grade:"Grada A", qty:1 },
+    { model:"iPhone 17 Pro Max", cap:"256GB", color:"Deep Blue", carrier:"T-Mobile", grade:"Grada B", qty:1 },
+    { model:"iPhone 17 Pro Max", cap:"256GB", color:"Cosmic Orange", carrier:"Unlocked", grade:"Grada B", qty:3 },
+    { model:"iPhone 17 Pro Max", cap:"512GB", color:"Cosmic Orange", carrier:"Unlocked", grade:"Grada B", qty:1 },
+    { model:"iPhone 17 Pro Max", cap:"256GB", color:"Cosmic Orange", carrier:"T-Mobile", grade:"Grada B", qty:2 },
+    { model:"iPhone Duo", cap:"256GB", color:"Night Sky", carrier:"Unlocked", grade:"Grada A", qty:2 }
   ]}
 ];
 TRANSIT_SECTIONS.forEach(function(sec){ sec.items.forEach(function(it){ it.transit = true; }); });
