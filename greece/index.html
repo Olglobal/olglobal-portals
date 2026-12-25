@@ -651,31 +651,32 @@ window.__olPhoneFlag = function(phone){
 <div id="done-overlay" class="done-overlay hidden"><div class="done-card"><div class="done-check">✓</div><h2>Η ΚΡΑΤΗΣΗ ΟΛΟΚΛΗΡΩΘΗΚΕ!</h2><p class="done-ref" id="done-ref"></p><p class="done-sub">Ευχαριστούμε! Η κράτησή σας καταχωρήθηκε με επιτυχία. Θα επικοινωνήσουμε μαζί σας σύντομα για τα επόμενα βήματα.</p><button type="button" class="send-btn" id="done-close">OK ✓</button></div></div>
 
 <script>
-/* OL Global screenshot watermark: once a visitor unlocks with their customer code, that code is tiled faintly across the whole page, so any screenshot shows whose code was on screen. Display only - pointer-events none, never blocks the catalog. */
+/* OL Global screenshot watermark: once a visitor unlocks with their customer code, their name is stamped in the top-right corner of every item card, on the card's white space, so a screenshot of any item shows whose code was on screen. Display only - pointer-events none, never blocks the catalog. */
 (function(){
   var PORTAL = "greece";
   var KEY = "ol-portal-unlock-" + PORTAL;
   var NAMES = {"GR-9075": "Visi"};
-  function render(code){
-    if (document.getElementById("ol-wm")) { return; }
-    var wm = document.createElement("div");
-    wm.id = "ol-wm";
-    wm.setAttribute("aria-hidden", "true");
-    wm.style.cssText = "position:fixed;inset:-45%;z-index:60;pointer-events:none;overflow:hidden;transform:rotate(-24deg);display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;";
-    var label = (NAMES[code] || code) + " \u00b7 OL GLOBAL \u00b7";
-    var html = "";
-    for (var i = 0; i < 300; i++){ html += '<span style="font:700 15px/1 system-ui,sans-serif;letter-spacing:.12em;color:rgba(95,110,135,.13);padding:36px 30px;white-space:nowrap;">' + label + '</span>'; }
-    wm.innerHTML = html;
-    document.body.appendChild(wm);
+  function stamp(code){
+    var label = NAMES[code] || code;
+    var items = document.querySelectorAll(".item");
+    for (var i = 0; i < items.length; i++){
+      var el = items[i];
+      if (el.querySelector(".ol-wm-tag")) { continue; }
+      if (window.getComputedStyle(el).position === "static") { el.style.position = "relative"; }
+      var tag = document.createElement("span");
+      tag.className = "ol-wm-tag";
+      tag.setAttribute("aria-hidden", "true");
+      tag.style.cssText = "position:absolute;top:8px;right:10px;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;color:rgba(95,110,135,.5);pointer-events:none;white-space:nowrap;";
+      tag.textContent = label;
+      el.appendChild(tag);
+    }
   }
   function check(){
-    try { var code = sessionStorage.getItem(KEY); if (code) { render(code); return true; } } catch (e) {}
-    return false;
+    try { var code = sessionStorage.getItem(KEY); if (code) { stamp(code); } } catch (e) {}
   }
-  if (!check()){
-    var t = setInterval(function(){ if (check()){ clearInterval(t); } }, 600);
-    setTimeout(function(){ clearInterval(t); }, 1800000);
-  }
+  check();
+  var t = setInterval(check, 600);
+  setTimeout(function(){ clearInterval(t); }, 1800000);
 })();
 </script>
 </body>
