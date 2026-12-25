@@ -157,7 +157,7 @@
       <p>Shkruani kodin tuaj të klientit OL Global për të parë katalogun dhe për të rezervuar.</p>
       <form id="gate-form" novalidate>
         <label class="mini" for="gate-code">Kodi juaj i klientit
-          <input class="inp" id="gate-code" autocomplete="off" autocapitalize="characters" placeholder="p.sh. AL-1001" />
+          <input class="inp" id="gate-code" autocomplete="off" autocapitalize="characters" placeholder="p.sh. AL-1234" />
         </label>
         <div class="alert hidden" id="gate-error" role="alert">Ky kod nuk përputhet me këtë treg — kontrolloni kodin tuaj ose na kontaktoni.</div>
         <button type="submit" class="gate-btn" id="gate-btn">Hyr →</button>
@@ -232,7 +232,7 @@
           <span class="hint hidden" id="phone-flag-note" style="display:block;margin-top:.35rem;text-transform:none;letter-spacing:0;font-weight:600">Ju lutem, kontrolloni numrin tuaj të telefonit — duhet të fillojë me +355.</span>
         </label>
         <label class="mini" for="cust-code">Kodi juaj i klientit OL Global — nëse e keni
-          <input class="inp" id="cust-code" autocomplete="off" placeholder="p.sh. AL-1001" />
+          <input class="inp" id="cust-code" autocomplete="off" placeholder="p.sh. AL-1234" />
         </label>
       </div>
       <p class="hint" style="margin-top:.7rem">Klient i ri? Lëreni kodin bosh — kodi juaj vjen me konfirmimin e rezervimit të parë. Më pas vendoseni në çdo rezervim, që rezervimi juaj të lidhet gjithmonë me ju.</p>
@@ -566,17 +566,17 @@ $("copy-order-text").addEventListener("click", function(){ var t = $("order-fall
   var PORTAL = "albania";
   var PREFIX = "AL";
   var ISSUED = [
-    "3929a765e3a84202fadb9599b4f9ee538f8f3ea80d275d813f0fbc320d16daad",
-    "9036c5bb76c2c7a11ebe3aadfd5435f4034a032aab78334321d9fe0e73f5016d",
-    "719bee4e09840fd98380405495c5c385af09775325b3fe755b15f3b44ca5cd61",
-    "fb10b4d561faef59419fbff1f144abf7661070ec8dca820ed3836b036212ea59",
-    "4e7af8719da1de8a4a408ab3f6f278a6367f0042a9fa218f4d9bbc90760d97a1",
-    "89ac4f8de18d9bbd37c3e189f7c45c3032187903b49bfde0ff0eb6f66bf96d7a",
-    "977e7781acd9f7a6753dea0ea3ef5dc5956cbf8da2277d0ac2ddbc2c7098b3a7",
-    "cab05d11bdbba5d7be57c5352af3f9720a5138fc77d4b85a6987b3de65944601",
-    "24b84325ec6960f16dcce7d153d9282330637c32963ef78ecfae6396534cb757",
-    "d1ae0c17572c67efb826391da746fb622101c794bf3a5c92dee3aea2094df109",
-    "abbd4b538514b94611d842c8b08923761da1d2e43fcd27d53c0c2fbf81723a8d"
+    "afaa06b8745fb971bb007e2295c566d90f0bfdcb3f9527b0e0d4cc3cb3571abe",
+    "1661c41b67df4bf29a0b77bdc7627d0abbe3396b042a1c6372786f5bb042151e",
+    "e270f94430fb8113e8dc436e89d4d9266abac68cf8eeb2a16471236cf2962e3e",
+    "60361b6e927b0d237417eff4d1f7fd49cad6faa30cd4ee24b1b3824d56f7bc8d",
+    "b798d7e1c1ea847bff273aaf9acf723e0f95bfc9051366e8e0cb1f6e9d95e0f7",
+    "df67b863b7f9a5fd34fb1d162685002d465df60e5317e6e572b6f6adf98a0026",
+    "81ba1c3d3a5051210f29b0ccbb8d273d911491ce9f363890aa00d441f4dc3025",
+    "d629156ea41fd0b2ef4eccb4f941428579413e54236e023cd99205c8f799d0dc",
+    "bcb84712f6f5a9e46b4cb8a7f3c244bf2a8349b3a19aa0d319b2456e193ae035",
+    "c8772cafb4001825e161e183b75b68397cdfca4a2af59b4a65e86fc560c7b29a",
+    "03589d30a56ade0d7fac4e81857f733c06535954ceaaa99bffbce6c7c581ad16"
   ];
   var UNLOCK_KEY = "ol-portal-unlock-" + PORTAL;
   var CHECKIN_KEY = "ol-code-checkin-" + PORTAL;
@@ -666,7 +666,7 @@ window.__olPhoneFlag = function(phone){
 (function(){
   var PORTAL = "albania";
   var KEY = "ol-portal-unlock-" + PORTAL;
-  var NAMES = {"AL-1003": "German Computer", "AL-1004": "Refiola", "AL-1005": "Toni", "AL-1006": "Ani", "AL-1007": "Visi", "AL-1009": "Lili Fejzo"};
+  var NAMES = {"AL-8390": "German Computer", "AL-9696": "Refiola", "AL-4342": "Toni", "AL-4908": "Ani", "AL-6147": "Visi", "AL-2914": "Lili Fejzo"};
   function render(code){
     if (document.getElementById("ol-wm")) { return; }
     var wm = document.createElement("div");
