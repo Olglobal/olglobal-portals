@@ -315,7 +315,7 @@ var SECTIONS = [
 /* In-transit stock: packages on their way to this market, added by OL Global on request.
    Items here are reservable like regular stock and are marked as in transit in the order. */
 var TRANSIT_SECTIONS = [
-  { title: "🚚 Rrugës · Të Rinj", transit: true, items: [
+  { title: "🚚 Rrugës", transit: true, items: [
     { model:"iPhone 18 Pro Max", cap:"256GB", color:"Burgundy", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1, price:1260 },
     { model:"iPhone 18 Pro Max", cap:"512GB", color:"Burgundy", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:7, price:1455 },
     { model:"iPhone 18 Pro", cap:"256GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:1, price:1160 },
@@ -328,19 +328,15 @@ var TRANSIT_SECTIONS = [
     { model:"iPhone 18 Pro", cap:"512GB", color:"Black", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:7, price:1355 },
     { model:"iPhone 18 Pro", cap:"512GB", color:"Silver", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:3, price:1355 },
     { model:"iPhone 18 Pro", cap:"256GB", color:"Glacier", carrier:"Unlocked", grade:"I ri (i mbyllur) · Jo aktivizuar", qty:2, price:1160 },
-  ]},
-  { title: "🚚 Rrugës · HSO/A", transit: true, items: [
     { model:"iPhone 17 Pro Max", cap:"256GB", color:"Cosmic Orange", carrier:"Unlocked", grade:"HSO/A", qty:3, price:930 },
     { model:"iPhone 17 Pro Max", cap:"1TB", color:"Cosmic Orange", carrier:"Unlocked", grade:"HSO/A", qty:1, price:1210 },
     { model:"iPhone 18 Pro Max", cap:"2TB", color:"Black", carrier:"Unlocked", grade:"HSO/A", qty:1, price:1855 },
     { model:"iPhone 18 Pro Max", cap:"2TB", color:"Glacier", carrier:"Unlocked", grade:"HSO/A", qty:1, price:1855 },
-  ]},
-  { title: "🚚 Rrugës · Grada A/B", transit: true, items: [
     { model:"iPhone 17 Pro Max", cap:"256GB", color:"Deep Blue", carrier:"T-Mobile", grade:"Grada B", qty:1 },
     { model:"iPhone 17 Pro Max", cap:"256GB", color:"Cosmic Orange", carrier:"Unlocked", grade:"Grada B", qty:3, price:900 },
     { model:"iPhone 17 Pro Max", cap:"512GB", color:"Cosmic Orange", carrier:"Unlocked", grade:"Grada B", qty:1, price:975 },
     { model:"iPhone 17 Pro Max", cap:"256GB", color:"Cosmic Orange", carrier:"T-Mobile", grade:"Grada B", qty:2 },
-    { model:"iPhone Duo", cap:"256GB", color:"Night Sky", carrier:"Unlocked", grade:"Grada A", qty:2, price:1800 },
+    { model:"iPhone Duo", cap:"256GB", color:"Night Sky", carrier:"Unlocked", grade:"Grada A", qty:2, price:1800 }
   ]}
 ];
 TRANSIT_SECTIONS.forEach(function(sec){ sec.items.forEach(function(it){ it.transit = true; }); });
