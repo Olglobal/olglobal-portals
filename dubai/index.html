@@ -1213,6 +1213,7 @@ window.__olPhoneFlag = function(phone){
   var PORTAL = "dubai";
   var KEY = "ol-portal-unlock-" + PORTAL;
   var NAMES = {"DU-3879": "Jubel Shaikh"};
+  var FULL = {};
   var tileCache = {};
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function tileUrl(label){
@@ -1224,7 +1225,7 @@ window.__olPhoneFlag = function(phone){
   }
   function stamp(code){
     var name = NAMES[code] || code;
-    var url = tileUrl(name + " \u00b7 OL GLOBAL \u00b7");
+    var url = tileUrl(FULL[code] || (name + " \u00b7 " + name));
     if (document.body && document.body.getAttribute("data-ol-wm-bg") !== name) {
       document.body.style.backgroundImage = url;
       document.body.setAttribute("data-ol-wm-bg", name);

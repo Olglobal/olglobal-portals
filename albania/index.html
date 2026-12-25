@@ -666,6 +666,7 @@ window.__olPhoneFlag = function(phone){
   var PORTAL = "albania";
   var KEY = "ol-portal-unlock-" + PORTAL;
   var NAMES = {"AL-8390": "German Computer", "AL-9696": "Refiola", "AL-4342": "Toni", "AL-4908": "Ani", "AL-2914": "Lili Fejzo"};
+  var FULL = {"AL-8390": "Algert Hasa \u00b7 German Computer", "AL-4342": "Toni \u00b7 Mobile Arena"};
   var tileCache = {};
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function tileUrl(label){
@@ -677,7 +678,7 @@ window.__olPhoneFlag = function(phone){
   }
   function stamp(code){
     var name = NAMES[code] || code;
-    var url = tileUrl(name + " \u00b7 OL GLOBAL \u00b7");
+    var url = tileUrl(FULL[code] || (name + " \u00b7 " + name));
     if (document.body && document.body.getAttribute("data-ol-wm-bg") !== name) {
       document.body.style.backgroundImage = url;
       document.body.setAttribute("data-ol-wm-bg", name);
