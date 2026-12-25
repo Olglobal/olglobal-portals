@@ -651,24 +651,43 @@ window.__olPhoneFlag = function(phone){
 <div id="done-overlay" class="done-overlay hidden"><div class="done-card"><div class="done-check">✓</div><h2>Η ΚΡΑΤΗΣΗ ΟΛΟΚΛΗΡΩΘΗΚΕ!</h2><p class="done-ref" id="done-ref"></p><p class="done-sub">Ευχαριστούμε! Η κράτησή σας καταχωρήθηκε με επιτυχία. Θα επικοινωνήσουμε μαζί σας σύντομα για τα επόμενα βήματα.</p><button type="button" class="send-btn" id="done-close">OK ✓</button></div></div>
 
 <script>
-/* OL Global screenshot watermark: once a visitor unlocks with their customer code, their name is stamped in the top-right corner of every item card, on the card's white space, so a screenshot of any item shows whose code was on screen. Display only - pointer-events none, never blocks the catalog. */
+/* OL Global screenshot watermark: once a visitor unlocks with their customer code, their name is (1) stamped in the top-right corner of every item card and (2) tiled as a faint background across the page and inside the cards, so it shows in the white space only - the letters always sit on top of it, untouched. Any screenshot of the list shows whose code was on screen. Display only - pointer-events none, never blocks the catalog. */
 (function(){
   var PORTAL = "greece";
   var KEY = "ol-portal-unlock-" + PORTAL;
   var NAMES = {"GR-9075": "Visi"};
+  var tileCache = {};
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function tileUrl(label){
+    if (tileCache[label]) { return tileCache[label]; }
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><text x='150' y='104' transform='rotate(-24 150 100)' font-family='system-ui,sans-serif' font-size='15' font-weight='700' letter-spacing='2' fill='#5f6e87' fill-opacity='0.13' text-anchor='middle'>" + esc(label) + "</text></svg>";
+    var url = "url(\"data:image/svg+xml;utf8," + encodeURIComponent(svg) + "\")";
+    tileCache[label] = url;
+    return url;
+  }
   function stamp(code){
-    var label = NAMES[code] || code;
-    var items = document.querySelectorAll(".item");
+    var name = NAMES[code] || code;
+    var url = tileUrl(name + " \u00b7 OL GLOBAL \u00b7");
+    if (document.body && document.body.getAttribute("data-ol-wm-bg") !== name) {
+      document.body.style.backgroundImage = url;
+      document.body.setAttribute("data-ol-wm-bg", name);
+    }
+    var items = document.querySelectorAll(".item,.card,.cart-line");
     for (var i = 0; i < items.length; i++){
       var el = items[i];
-      if (el.querySelector(".ol-wm-tag")) { continue; }
-      if (window.getComputedStyle(el).position === "static") { el.style.position = "relative"; }
-      var tag = document.createElement("span");
-      tag.className = "ol-wm-tag";
-      tag.setAttribute("aria-hidden", "true");
-      tag.style.cssText = "position:absolute;top:8px;right:10px;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;color:rgba(95,110,135,.5);pointer-events:none;white-space:nowrap;";
-      tag.textContent = label;
-      el.appendChild(tag);
+      if (el.getAttribute("data-ol-wm-bg") !== name) {
+        el.style.backgroundImage = url;
+        el.setAttribute("data-ol-wm-bg", name);
+      }
+      if (el.className.indexOf("item") > -1 && !el.querySelector(".ol-wm-tag")) {
+        if (window.getComputedStyle(el).position === "static") { el.style.position = "relative"; }
+        var tag = document.createElement("span");
+        tag.className = "ol-wm-tag";
+        tag.setAttribute("aria-hidden", "true");
+        tag.style.cssText = "position:absolute;top:8px;right:10px;font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.08em;color:rgba(95,110,135,.5);pointer-events:none;white-space:nowrap;";
+        tag.textContent = name;
+        el.appendChild(tag);
+      }
     }
   }
   function check(){
