@@ -661,7 +661,7 @@ window.__olPhoneFlag = function(phone){
 <div id="done-overlay" class="done-overlay hidden"><div class="done-card"><div class="done-check">✓</div><h2>REZERVIMI U KRYE!</h2><p class="done-ref" id="done-ref"></p><p class="done-sub">Faleminderit! Rezervimi juaj u regjistrua me sukses. Do t'ju kontaktojmë së shpejti për hapat e radhës.</p><button type="button" class="send-btn" id="done-close">OK ✓</button></div></div>
 
 <script>
-/* OL Global screenshot watermark: once a visitor unlocks with their customer code, that code is tiled faintly across the whole page, so any screenshot shows whose code was on screen. Display only - pointer-events none, never blocks the catalog. */
+/* OL Global screenshot watermark: once a visitor unlocks with their customer code, that code is tiled faintly across the page background behind the items, so it shows only in the white gaps and any screenshot of the list shows whose code was on screen. Display only - pointer-events none, never blocks the catalog. */
 (function(){
   var PORTAL = "albania";
   var KEY = "ol-portal-unlock-" + PORTAL;
@@ -671,10 +671,10 @@ window.__olPhoneFlag = function(phone){
     var wm = document.createElement("div");
     wm.id = "ol-wm";
     wm.setAttribute("aria-hidden", "true");
-    wm.style.cssText = "position:fixed;inset:-45%;z-index:60;pointer-events:none;overflow:hidden;transform:rotate(-24deg);display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;";
+    wm.style.cssText = "position:fixed;inset:-45%;z-index:-1;pointer-events:none;overflow:hidden;transform:rotate(-24deg);display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;";
     var label = (NAMES[code] || code) + " \u00b7 OL GLOBAL \u00b7";
     var html = "";
-    for (var i = 0; i < 300; i++){ html += '<span style="font:700 15px/1 system-ui,sans-serif;letter-spacing:.12em;color:rgba(95,110,135,.14);padding:36px 30px;white-space:nowrap;">' + label + '</span>'; }
+    for (var i = 0; i < 300; i++){ html += '<span style="font:700 15px/1 system-ui,sans-serif;letter-spacing:.12em;color:rgba(95,110,135,.10);padding:36px 30px;white-space:nowrap;">' + label + '</span>'; }
     wm.innerHTML = html;
     document.body.appendChild(wm);
   }
