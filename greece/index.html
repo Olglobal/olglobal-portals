@@ -89,6 +89,7 @@
   .item{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem}
   .item h3{margin:0;font-size:1.08rem}
   .item .specs{color:var(--muted);font-size:.92rem;margin:0}
+  .item .price{font-size:1.12rem;font-weight:800;margin:0}
   .item .row2{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-top:auto;padding-top:.35rem}
   .stock-pill{display:inline-block;border-radius:999px;padding:.3rem .7rem;font-size:.82rem;font-weight:700;background:var(--surface2);color:var(--ink)}
   .stock-pill.low{background:var(--amber-bg);color:var(--amber)}
@@ -348,6 +349,7 @@ function describe(it){
   if (it.color) parts.push(it.color);
   if (it.carrier) parts.push(it.carrier);
   parts.push(it.grade);
+  if (it.price) parts.push("€" + it.price);
   if (it.transit) parts.push("Καθ' οδόν");
   return parts.join(" · ");
 }
@@ -379,6 +381,7 @@ SECTIONS.forEach(function(sec){
     card.innerHTML =
       '<h3>' + esc(it.model) + '</h3>' +
       (specs.length ? '<p class="specs">' + esc(specs.join(" · ")) + '</p>' : '') +
+      (it.price ? '<p class="price">€' + String(it.price).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + '</p>' : '') +
       '<div class="row2">' +
         '<span><span class="grade-pill">' + esc(it.grade) + '</span> ' +
         '<span class="stock-pill' + (it.qty <= 1 ? ' low' : '') + '">' + (sec.transit ? '🚚 Καθ\' οδόν · ' + it.qty + ' τεμάχια' : (it.qty <= 1 ? 'Μόνο ' + it.qty + ' τεμάχιο' : it.qty + ' τεμάχια σε απόθεμα')) + '</span></span>' +
